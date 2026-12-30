@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can you fool an average? | Lucas Resende</title>
+    <meta name="description" content="Plant fake data points and try to fool five averages: the mean, the trimmed mean, median of means, a shrinkage estimator and the median.">
+    <link rel="canonical" href="https://lucasresenderc.github.io/trimmed-means.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Can you fool an average?">
+    <meta property="og:description" content="Plant fake data points and try to fool five averages: the mean, the trimmed mean, median of means, a shrinkage estimator and the median.">
+    <meta property="og:url" content="https://lucasresenderc.github.io/trimmed-means.html">
+    <link rel="icon" type="image/png" href="fav.png" sizes="32x32">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="container game">
+    <header>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Lucas Resende</a>
+        <h1>Can you fool an average?</h1>
+        <p>The 400 grey points are honest. Push an estimate out of the safe zone with few fakes: it knows how many, not which.</p>
+    </header>
+
+    <section id="fool">
+        <div class="contenders" id="levels" role="group" aria-label="Estimate to fool"></div>
+        <div class="coach"><p id="message" role="status"></p><button type="button" class="btn primary" id="next" hidden></button></div>
+        <svg id="stage" tabindex="0" role="application" aria-label="Number line with the data and the five estimates. Press Enter to add a fake point, the left and right arrow keys to move it, and Delete to remove it."></svg>
+        <div class="toolbar">
+            <button type="button" class="btn" id="undo">Undo</button>
+            <button type="button" class="btn" id="clear">Clear</button>
+            <button type="button" class="btn" id="fresh">New data</button>
+            <div id="settings"></div>
+        </div>
+        <noscript><p>This game needs JavaScript.</p></noscript>
+    </section>
+
+    <section id="race">
+        <h2>Now bet on one</h2>
+        <p>If an estimate is hard to fool, why not always use it? Pick a kind of data and bet on the estimate with the smallest errors over 1,000 samples of 400 points.</p>
+        <div class="choices" id="worlds" role="group" aria-label="Kind of data"></div>
+        <p id="world-note"></p>
+        <div class="contenders" id="bets" role="group" aria-label="Place your bet"></div>
+        <div id="track" hidden>
+            <svg id="sample" aria-hidden="true"></svg>
+            <div id="board"></div>
+        </div>
+        <p id="verdict" role="status"></p>
+    </section>
+
+    <section id="behind">
+        <h2>Behind the game</h2>
+        <ul class="doc-list">
+            <li><strong>Mean.</strong> Every point counts the same, so every fake does too.</li>
+            <li><strong>Parameters.</strong> They follow the theory: with |<em>O</em>| contaminated points and confidence level 1 − <em>δ</em>, the median of means uses <em>K</em> = 2|<em>O</em>| + ln(1/<em>δ</em>) blocks, the trimmed mean cuts <em>k</em> = |<em>O</em>| + ln(1/<em>δ</em>) points from each side, and shrinkage removes a total weight of <em>η</em> = |<em>O</em>| + ln(1/<em>δ</em>). The game takes <em>δ</em> = 5%, so ln(1/<em>δ</em>) ≈ 3.</li>
+            <li><strong>Median of means.</strong> Deals the points into <em>K</em> blocks, averages each block and takes the median of those averages. In the first game the fakes are spread over as many blocks as possible, which is the worst case for this estimate.</li>
+            <li><strong>Trimmed mean.</strong> Drops the <em>k</em> lowest and <em>k</em> highest points and averages the rest. I study it <a href="papers/trimmed-mean-regression.html">for regression and for many means at once</a>, with <a href="https://robertoimbuzeirooliveira.weebly.com">Roberto I. Oliveira</a>, and <a href="papers/trimmed-mean-gaussian-approximation.html">for confidence intervals</a>.</li>
+            <li><strong>Shrinkage.</strong> The family I study <a href="papers/mean-estimation-shrinkage.html">in this paper</a>, with Antônio Catão and <a href="https://w3.impa.br/~pauloo/">Paulo Orenstein</a>. It starts from a simple estimate <math><mover><mi>κ</mi><mo>^</mo></mover></math> and corrects it with all the points, giving less weight to those far away:
+                <math display="block"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><mover><mi>κ</mi><mo>^</mo></mover><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo>(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>κ</mi><mo>^</mo></mover><mo>)</mo><mspace width="0.2em"/><mi>w</mi><mo>(</mo><mover><mi>α</mi><mo>^</mo></mover><mo>|</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>κ</mi><mo>^</mo></mover><mo>|</mo><mo>)</mo></math>
+                The scale <math><mover><mi>α</mi><mo>^</mo></mover></math> is set so that the weights add up to <em>n</em> − <em>η</em>. The game starts from the median and offers all the weight functions from the paper’s experiments. The theory computes <math><mover><mi>κ</mi><mo>^</mo></mover></math> on a separate sample, while the game uses the same points.</li>
+            <li><strong>Median.</strong> Uses only the middle of the data.</li>
+            <li><strong>The curves at the top</strong> are close relatives of the <em>influence curve</em> from robust statistics: they show how far a few points can move an estimate, depending on where they land.</li>
+        </ul>
+    </section>
+
+    <section id="reading">
+        <h2>Check out the work of my colleagues</h2>
+        <p>The mean is hard to beat on well-behaved data. With heavy tails or a few bad points, though, it can miss by a lot. Many people have worked on how to do better, and this is where I would start reading.</p>
+        <ul class="doc-list">
+            <li><strong>The modern restart.</strong> Robust statistics was already a rich field in the 1960s. John Tukey showed <a href="https://doi.org/10.1214/aos/1043351251">how a little contamination can ruin the mean</a>, and <a href="https://en.wikipedia.org/wiki/Peter_J._Huber">Peter Huber</a> built a theory around it in <a href="https://doi.org/10.1214/aoms/1177703732">Robust estimation of a location parameter</a> (1964). <a href="https://ocatoni.perso.math.cnrs.fr/">Olivier Catoni</a> restarted the subject with a modern approach in <a href="https://doi.org/10.1214/11-AIHP454">Challenging the empirical mean and empirical variance</a> (2012): guarantees for a finite sample and a chosen confidence level. Assuming little more than a finite variance, his estimators have errors of the same order as the mean has on Gaussian data.</li>
+            <li><strong>What is possible, and what is not.</strong> <a href="https://luc.devroye.org/">Luc Devroye</a>, <a href="https://lerasle.perso.math.cnrs.fr/">Matthieu Lerasle</a>, <a href="https://www.icrea.cat/community/icreas/17524/gabor-lugosi">Gábor Lugosi</a> and <a href="https://robertoimbuzeirooliveira.weebly.com">Roberto I. Oliveira</a> call these <a href="https://doi.org/10.1214/16-AOS1440">sub-Gaussian mean estimators</a> (2016). They ask when they exist, and whether a single one can work at every confidence level. That matters here: <em>K</em>, <em>k</em> and <em>η</em> all depend on <em>δ</em>.</li>
+            <li><strong>From numbers to vectors.</strong> In several dimensions there is no obvious “middle” block. <a href="https://stasminsker.github.io">Stanislav Minsker</a> takes the <a href="https://doi.org/10.3150/14-BEJ645">geometric median of the block means</a> (2015), the point with the smallest total distance to them. <a href="https://julesdepersin.github.io">Jules Depersin</a> and <a href="https://guillaume-lecue.faculty.essec.edu/">Guillaume Lecué</a> reach the <a href="https://doi.org/10.1214/21-AOS2118">sub-Gaussian rate in nearly linear time</a> (2022), even with outliers. Like the game, they need more blocks when there are more outliers.</li>
+            <li><strong>From means to covariances.</strong> How well can we estimate a covariance matrix from heavy-tailed data when someone has tampered with part of the sample? Two papers give guarantees as good as if the data were Gaussian. <a href="https://faculty.unibocconi.eu/zoraidafernandezrico">Zoraida F. Rico</a> and <a href="https://robertoimbuzeirooliveira.weebly.com">Roberto I. Oliveira</a> do it with <a href="https://doi.org/10.1214/24-AOS2407">an estimator that builds on the trimmed mean</a> (2024), the same idea you just tried to fool. <a href="https://sites.google.com/view/pedro-abdalla/home">Pedro Abdalla</a> and <a href="https://sites.google.com/view/nikitazhivotovskiy/">Nikita Zhivotovskiy</a> prove <a href="https://doi.org/10.4171/JEMS/1505">bounds that depend on the effective rank of the covariance</a>, not on the dimension (2026).</li>
+        </ul>
+    </section>
+
+    <footer class="footnote-quote"><a href="index.html">← Lucas Resende’s homepage</a></footer>
+</main>
+
+<script>
+(() => {
+    const N = 400, LIMIT = 4, ZONE = 0.3, CLUMP = 10, MAX_CLUMPS = 30;
+    const $ = id => document.getElementById(id);
+    const sum = xs => xs.reduce((a, b) => a + b, 0);
+    const clamp = (v, low = -LIMIT, high = LIMIT) => Math.max(low, Math.min(high, v));
+    const normal = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const settings = { base: 'median', shape: 'quadratic' };
+
+    // Every estimate is told the number of contaminated points, |O|, and the
+    // confidence level enters through ln(1/delta), which is about 3 for delta = 5%.
+    const LOG = 3;
+    const blocksFor = bad => 2 * bad + LOG, trimFor = bad => bad + LOG, etaFor = bad => bad + LOG;
+
+    /* Estimates. Each returns its value, the weight of every point, and the
+       weight that a point would get at any position (curve). */
+    const ranks = xs => xs.map((_, i) => i).sort((a, b) => xs[a] - xs[b]);
+    function middle(xs, drop) {
+        const kept = ranks(xs).slice(drop, xs.length - drop), weights = xs.map(() => 0);
+        kept.forEach(i => { weights[i] = 1; });
+        const low = xs[kept[0]], high = xs[kept[kept.length - 1]];
+        return { value: sum(kept.map(i => xs[i])) / kept.length, weights, curve: x => !drop || (x >= low && x <= high) ? 1 : 0 };
+    }
+    const mean = xs => middle(xs, 0);
+    const trimmed = (xs, bad) => middle(xs, trimFor(bad));
+    const median = xs => middle(xs, Math.floor((xs.length - 1) / 2));
+    function medianOfMeans(xs, bad) {
+        const count = blocksFor(bad), blocks = Array.from({ length: count }, () => []);
+        xs.forEach((_, i) => blocks[i % count].push(i));
+        const averages = blocks.map(b => sum(b.map(i => xs[i])) / b.length), centre = median(averages);
+        return { value: centre.value, weights: xs.map((_, i) => centre.weights[i % count]), curve: () => 0, averages, chosen: centre.weights };
+    }
+
+    // Catão, Resende and Orenstein (2025), with the weight functions of Section 7 and p = 2.
+    const SHAPES = {
+        quadratic: ['Quadratic, (1 − t²)₊', t => Math.max(0, 1 - t * t)],
+        winsor: ['Winsorized, min(1, 1/t)', t => Math.min(1, 1 / t)],
+        cut: ['Hard cut, 1 if t < 1', t => t < 1 ? 1 : 0],
+        exponential: ['Exponential, exp(−t²)', t => Math.exp(-t * t)],
+        rational: ['Rational, 1 / (1 + t²)', t => 1 / (1 + t * t)],
+    };
+    const BASES = { median: ['median', median], mean: ['mean', mean], trimmed: ['trimmed mean', trimmed], mom: ['median of means', medianOfMeans] };
+    function shrinkage(xs, bad) {
+        const eta = etaFor(bad), base = BASES[settings.base][1](xs, bad).value, w = SHAPES[settings.shape][1];
+        const far = xs.map(x => Math.abs(x - base));
+        let weights, curve;
+        if (settings.shape === 'cut') {
+            // The weights cannot add up to n - eta exactly, so drop the eta farthest points.
+            const order = ranks(far), reach = far[order[xs.length - eta - 1]];
+            weights = xs.map(() => 1);
+            order.slice(xs.length - eta).forEach(i => { weights[i] = 0; });
+            curve = x => Math.abs(x - base) <= reach ? 1 : 0;
+        } else {
+            // The total weight decreases with the scale: find the scale by bisection.
+            let low = -14, high = 14;
+            for (let step = 0; step < 32; step++) {
+                const scale = Math.exp((low + high) / 2);
+                if (sum(far.map(d => w(scale * d))) > xs.length - eta) low = (low + high) / 2;
+                else high = (low + high) / 2;
+            }
+            const scale = Math.exp(low);
+            weights = far.map(d => w(scale * d));
+            curve = x => w(scale * Math.abs(x - base));
+        }
+        return { value: base + sum(xs.map((x, i) => (x - base) * weights[i])) / xs.length, weights, curve };
+    }
+
+    const MOM = 1;
+    const ESTIMATES = [
+        { name: 'Mean', color: '#d9480f', run: mean, knobs: [], hint: 'Every point pulls with the same force. Each click plants 10 fakes: put them as far away as you can.' },
+        { name: 'Median of means', color: '#7048a8', run: medianOfMeans, knobs: [], hint: 'Triangles are block averages, dark when the block has a fake. Most blocks always stay clean.' },
+        { name: 'Trimmed mean', color: '#1c6fb5', run: trimmed, knobs: [], hint: 'It always cuts more points than you plant, but it cuts honest points on the other side too.' },
+        { name: 'Shrinkage', color: '#7f1d1d', run: shrinkage, knobs: ['base', 'shape'], hint: 'The hill is the weight of a point at each position. Drag a pile of fakes away and watch it fade.' },
+        { name: 'Median', color: '#0b7a5b', run: median, knobs: [], hint: 'Only the middle counts, so distance is useless. You need numbers.' },
+    ];
+
+    /* Game 1 */
+    const stage = $('stage');
+    const POSITIONS = Array.from({ length: 121 }, (_, i) => -LIMIT + 2 * LIMIT * i / 120);
+    const PLACES = POSITIONS.filter((_, i) => i % 2 === 0); // coarser grid for the influence curves
+    // Vertical layout: influence curves, data with weights, axis, one row per estimate.
+    const TOP = { from: 24, to: 120 }, FLOOR = 280, HILL = 116, ROWS = 312, ROW = 25, HEIGHT = ROWS + 5 * ROW + 6;
+    let honest = [], fakes = [], // each entry of fakes is a pile of CLUMP points
+        selected = -1, focus = 0, best, par;
+    let dragging = false, tapped = null, hover = null, target, shown, speed = [0, 0, 0, 0, 0], frame = 0;
+
+    const withFakes = piles => honest.concat(...piles.map(x => Array(CLUMP).fill(x)));
+
+    // Fewest fakes that work when they all sit on one spot, by bisection over the
+    // number of piles. Mixed positions might need fewer.
+    function findPar(estimate) {
+        const works = piles => {
+            for (let spot = LIMIT; spot >= 0.5; spot -= 0.5) {
+                for (const side of [-spot, spot]) {
+                    if (Math.abs(estimate(withFakes(Array(piles).fill(side)), piles * CLUMP).value) > ZONE) return true;
+                }
+            }
+            return false;
+        };
+        let low = 0, high = MAX_CLUMPS;
+        if (!works(high)) return null;
+        while (high - low > 1) {
+            const mid = (low + high) >> 1;
+            if (works(mid)) high = mid;
+            else low = mid;
+        }
+        return high * CLUMP;
+    }
+    function resetScores() {
+        best = ESTIMATES.map(() => null);
+        par = ESTIMATES.map(e => findPar(e.run));
+    }
+
+    function compute() {
+        const data = withFakes(fakes), results = ESTIMATES.map(e => e.run(data, fakes.length * CLUMP));
+        // Where would each estimate go if this fake (or the next one) were at x?
+        // While dragging, the other points stay put, so the curves stay still.
+        let influence = target && target.influence;
+        if (!dragging || !influence || target.dragged !== selected) {
+            const slot = dragging ? selected : fakes.length;
+            const trials = PLACES.map(x => {
+                const piles = fakes.slice();
+                piles[slot] = x;
+                return withFakes(piles);
+            });
+            influence = ESTIMATES.map(e => trials.map(trial => e.run(trial, trial.length - N).value));
+        }
+        target = {
+            data, results, influence, dragged: dragging ? selected : -1,
+            values: results.map(r => r.value),
+            weights: results[focus].weights,
+            hill: POSITIONS.map(results[focus].curve),
+            span: Math.max(1.15 * ZONE, 1.08 * Math.max(...influence[focus].map(Math.abs))),
+        };
+        // The median's hill is narrower than the grid and would vanish between two positions.
+        if (ESTIMATES[focus].run === median) data.forEach((x, i) => {
+            const cell = Math.round((clamp(x) + LIMIT) / (2 * LIMIT) * 120);
+            target.hill[cell] = Math.max(target.hill[cell], target.weights[i]);
+        });
+        if (fakes.length && Math.abs(target.values[focus]) > ZONE && (best[focus] === null || fakes.length * CLUMP < best[focus])) {
+            if (best[focus] === null) celebrate = true;
+            best[focus] = fakes.length * CLUMP;
+        }
+    }
+    let celebrate = false;
+
+    function update() {
+        compute();
+        describe();
+        if (!shown || calm) shown = null;
+        if (!frame) frame = requestAnimationFrame(tick);
+    }
+
+    // Ease the picture towards its target, and stop as soon as it arrives.
+    function tick() {
+        frame = 0;
+        let moving = false;
+        const ease = (from, to, rate) => to.map((v, i) => {
+            const old = from && from.length > i ? from[i] : v;
+            if (Math.abs(v - old) < 0.002) return v;
+            moving = true;
+            return old + (v - old) * rate;
+        });
+        if (!shown) shown = { ...target, values: target.values.slice() };
+        else {
+            shown = {
+                values: target.values.map((v, i) => {
+                    speed[i] = speed[i] * 0.72 + (v - shown.values[i]) * 0.16;
+                    if (Math.abs(speed[i]) < 0.001 && Math.abs(v - shown.values[i]) < 0.002) { speed[i] = 0; return v; }
+                    moving = true;
+                    return shown.values[i] + speed[i];
+                }),
+                weights: ease(shown.weights, target.weights, 0.3),
+                hill: ease(shown.hill, target.hill, 0.3),
+                influence: target.influence.map((c, i) => ease(shown.influence[i], c, 0.3)),
+                span: ease([shown.span], [target.span], 0.3)[0],
+            };
+        }
+        paint();
+        if (moving) frame = requestAnimationFrame(tick);
+    }
+
+    const width = () => stage.clientWidth || 960;
+    const toX = v => 12 + (v + LIMIT) / (2 * LIMIT) * (width() - 24);
+    const minus = v => v.toFixed(2).replace('-', '−');
+
+    // Honest points form a dot histogram. Fakes heap up like sand where they land.
+    function layout(data, r) {
+        const wide = 2 * r + 1, heights = {}, last = Math.floor((width() - 24) / wide);
+        const column = v => Math.round((toX(clamp(v)) - 12) / wide);
+        const put = (c, x) => {
+            heights[c] = (heights[c] || 0) + 1;
+            return [x, FLOOR - r - 1.5 - (heights[c] - 1) * wide];
+        };
+        return data.map((v, i) => {
+            const c = column(v);
+            if (i < N) return put(c, 12 + c * wide);
+            let spot = 0, cost = Infinity;
+            for (let o = 0; o <= 24; o++) {
+                for (const shift of [o, -o]) {
+                    const there = c + shift, price = (heights[there] || 0) + 1.6 * o;
+                    if (there >= 0 && there <= last && price < cost) { cost = price; spot = shift; }
+                }
+            }
+            return put(c + spot, toX(v) + spot * wide);
+        });
+    }
+
+    function paint() {
+        const W = width(), r = W < 600 ? 2 : 3.2, small = W < 600, color = ESTIMATES[focus].color;
+        const { data, results } = target, mid = (TOP.from + TOP.to) / 2;
+        const toY = v => mid - v / shown.span * (TOP.to - TOP.from) / 2;
+        const line = (values, y) => values.map((v, i) => `${i ? 'L' : 'M'}${toX(-LIMIT + 2 * LIMIT * i / (values.length - 1)).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+        const left = toX(-ZONE), wide = toX(ZONE) - left;
+        let out = `<defs><clipPath id="window"><rect x="0" y="${TOP.from}" width="${W}" height="${TOP.to - TOP.from}"/></clipPath></defs>`;
+
+        // Safe zone, shared by the data and the rows below it.
+        out += `<rect x="${left}" y="${FLOOR - 150}" width="${wide}" height="${ROWS + 5 * ROW - FLOOR + 152}" fill="#eef2f6"/>`;
+
+        // Influence curves.
+        const top = Math.max(TOP.from, toY(ZONE)), bottom = Math.min(TOP.to, toY(-ZONE));
+        out += `<rect x="12" y="${top}" width="${W - 24}" height="${bottom - top}" fill="#eef2f6"/>`;
+        out += `<text x="12" y="15" class="caption">${dragging ? 'Estimate as you move this pile' : 'Estimate if the next 10 fakes land here'}</text>`;
+        out += `<text x="${W - 12}" y="15" text-anchor="end" class="caption">${small ? '' : 'shaded: safe zone'}</text>`;
+        out += '<g clip-path="url(#window)" fill="none">';
+        shown.influence.forEach((curve, i) => { if (i !== focus) out += `<path d="${line(curve, toY)}" stroke="${ESTIMATES[i].color}" stroke-opacity="0.28" stroke-width="1.5"/>`; });
+        out += `<path d="${line(shown.influence[focus], toY)}" stroke="${color}" stroke-width="3" stroke-linejoin="round"/></g>`;
+
+        // Weight of a point at each position, or the block averages.
+        if (focus !== MOM) {
+            out += `<path d="M${toX(-LIMIT)} ${FLOOR}${line(shown.hill, v => FLOOR - HILL * v).replace('M', 'L')}L${toX(LIMIT)} ${FLOOR}Z" fill="${color}" fill-opacity="0.1" stroke="${color}" stroke-opacity="0.55" stroke-width="1.5"/>`;
+            out += `<text x="${toX(-LIMIT) + 4}" y="${FLOOR - HILL - 8}" class="caption">weight of a point</text>`;
+        } else {
+            const { averages, chosen } = results[MOM], y = FLOOR - 128, v = i => averages[i];
+            const spoiled = new Set(data.slice(N).map((_, j) => (N + j) % averages.length));
+            ranks(chosen).forEach(i => { // the middle block is drawn last, on top
+                const size = chosen[i] ? 9 : 4.5;
+                out += `<path d="M${toX(clamp(v(i)))} ${y + size}l${-size} ${-1.7 * size}h${2 * size}z" fill="${spoiled.has(i) ? '#111827' : color}" fill-opacity="${chosen[i] ? 1 : 0.4}"/>`;
+            });
+            out += `<text x="${toX(-LIMIT) + 4}" y="${y}" class="caption">block averages</text>`;
+        }
+
+        // The data: honest points are circles, fakes are diamonds. Size and fill follow the weight.
+        layout(data, r).forEach(([x, y], i) => {
+            const w = shown.weights[i] === undefined ? 1 : shown.weights[i], fake = i >= N, size = r * (0.7 + 0.3 * w);
+            const paintWith = focus === MOM && w > 0.5 ? color : fake ? '#111827' : '#64748b';
+            const look = `fill="${paintWith}" fill-opacity="${(0.1 + 0.9 * w).toFixed(2)}" stroke="${fake ? '#111827' : paintWith}" stroke-opacity="${fake ? 0.9 : 0.6}" stroke-width="${small ? 0.7 : 1}"`;
+            if (fake) {
+                const pile = Math.floor((i - N) / CLUMP), d = size * 1.3;
+                out += `<path class="fake" data-pile="${pile}" data-x="${x}" data-y="${y}" d="M${x.toFixed(1)} ${(y - d).toFixed(1)}l${d} ${d}l${-d} ${d}l${-d} ${-d}Z" ${look}/>`;
+            } else out += `<circle class="honest" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size.toFixed(1)}" ${look}/>`;
+        });
+
+        // Axis.
+        out += `<line x1="12" y1="${FLOOR}" x2="${W - 12}" y2="${FLOOR}" stroke="#475569"/>`;
+        [-4, -2, 0, 2, 4].forEach(v => {
+            out += `<text x="${toX(v)}" y="${FLOOR + 18}" text-anchor="${v === -4 ? 'start' : v === 4 ? 'end' : 'middle'}" class="caption">${v === 0 ? 'truth' : String(v).replace('-', '−')}</text>`;
+        });
+
+        // Estimates, tied to the truth by a line.
+        shown.values.forEach((v, i) => {
+            const y = ROWS + ROW * i + ROW / 2, x = toX(clamp(v)), away = Math.abs(target.values[i]) > ZONE, on = i === focus;
+            if (on) out += `<line x1="${x}" y1="${FLOOR - 134}" x2="${x}" y2="${y}" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+            out += `<line x1="${toX(0)}" y1="${y}" x2="${x}" y2="${y}" stroke="${ESTIMATES[i].color}" stroke-width="${on ? 5 : 2.5}" stroke-opacity="${on ? 0.45 : 0.3}"/>`;
+            out += `<circle cx="${x}" cy="${y}" r="${on ? 9 : 6}" fill="${ESTIMATES[i].color}"/>`;
+            const text = ESTIMATES[i].name + (on ? ` ${minus(target.values[i])}` : '') + (away && !small ? ' · out!' : '');
+            // Labels sit on the outer side of the dot, unless there is no room.
+            const flip = small ? x > W / 2 : v < 0 ? x > 170 : x > W - 170;
+            out += `<text x="${x + (flip ? -15 : 15)}" y="${y + 4.5}" text-anchor="${flip ? 'end' : 'start'}" fill="${ESTIMATES[i].color}" font-weight="${on || away ? 700 : 500}">${text}</text>`;
+        });
+
+        // Guide from the pointer, or from the fake being dragged, to the influence curve.
+        const at = dragging ? fakes[selected] : hover;
+        if (at !== null && at !== undefined && (dragging || fakes.length < MAX_CLUMPS)) {
+            const place = (at + LIMIT) / (2 * LIMIT) * (PLACES.length - 1), i = Math.min(PLACES.length - 2, Math.floor(place));
+            const v = shown.influence[focus][i] + (shown.influence[focus][i + 1] - shown.influence[focus][i]) * (place - i);
+            const x = toX(at), y = clamp(toY(v), TOP.from, TOP.to), end = x > W - 60;
+            out += `<line x1="${x}" y1="${y}" x2="${x}" y2="${FLOOR}" stroke="#94a3b8" stroke-dasharray="2 4"/>`;
+            out += `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="${color}" stroke-width="3"/>`;
+            out += `<text x="${x + (end ? -12 : 12)}" y="${y < TOP.from + 22 ? y + 20 : y - 9}" text-anchor="${end ? 'end' : 'start'}" fill="${color}" font-weight="700" class="halo">${minus(v)}</text>`;
+        } else if (!fakes.length) {
+            out += `<g class="invite"><text x="${toX(3)}" y="${FLOOR - 40}" text-anchor="middle" font-weight="700">Click to plant 10 fakes</text><path d="M${toX(3)} ${FLOOR - 28 + 6}l7 7l-7 7l-7 -7z" fill="#111827"/></g>`;
+        }
+        if (celebrate) {
+            celebrate = false;
+            const x = toX(clamp(target.values[focus])), y = ROWS + ROW * focus + ROW / 2;
+            const burst = document.createElement('div'), here = stage.getBoundingClientRect(), frameBox = stage.parentNode.getBoundingClientRect();
+            burst.className = 'burst';
+            burst.style.cssText = `left:${here.left - frameBox.left + x}px;top:${here.top - frameBox.top + y}px;color:${color}`;
+            burst.addEventListener('animationend', () => burst.remove());
+            if (!calm) stage.parentNode.appendChild(burst);
+        }
+        stage.innerHTML = out;
+    }
+
+    function describe() {
+        ESTIMATES.forEach((e, i) => {
+            const card = $('level' + i);
+            card.setAttribute('aria-pressed', i === focus);
+            card.querySelector('small').textContent = best[i] !== null ? `✓ Fooled with ${best[i]}` : par[i] ? `Possible with ${par[i]} fakes` : 'Can you find a way?';
+        });
+        $('rule').innerHTML = RULES[focus] && RULES[focus](fakes.length * CLUMP);
+        $('undo').disabled = $('clear').disabled = !fakes.length;
+        const count = `${fakes.length * CLUMP} fakes`, next = $('next');
+        const name = ESTIMATES[focus].name.toLowerCase(), left = ESTIMATES.findIndex((_, i) => best[i] === null && par[i]);
+        next.hidden = true;
+        if (fakes.length && Math.abs(target.values[focus]) > ZONE) {
+            const over = best[focus] - par[focus];
+            let text = `<strong>You fooled the ${name}${focus === 3 ? ' estimate' : ''} with ${best[focus]} fakes.</strong> `;
+            text += !par[focus] || over < 0 ? 'That is fewer than I thought possible!' : over === 0 ? 'I know of no way with fewer.' : `It is possible with ${par[focus]}.`;
+            if (left >= 0) {
+                next.hidden = false;
+                next.textContent = `Next: ${ESTIMATES[left].name.toLowerCase()}`;
+                next.dataset.level = left;
+            } else text += ` All done: ${sum(best.map(b => b || 0))} fakes in total, and it is possible with ${sum(par.map(p => p || 0))}.`;
+            $('message').innerHTML = text;
+        } else $('message').innerHTML = `${ESTIMATES[focus].hint} ${fakes.length ? `<strong>${count} so far.</strong>` : ''}`;
+    }
+
+    function choose(level) {
+        focus = level;
+        showSettings();
+        update();
+    }
+    function wipe() { fakes = []; selected = -1; }
+    function newData() {
+        do honest = Array.from({ length: N }, normal);
+        while (honest.some(x => Math.abs(x) > LIMIT) || ESTIMATES.some(e => Math.abs(e.run(honest, 0).value) > 0.04));
+        wipe();
+        resetScores();
+        update();
+    }
+    function add(v) {
+        if (fakes.length >= MAX_CLUMPS) return false;
+        selected = fakes.push(v) - 1;
+        return true;
+    }
+    function undo() {
+        if (!fakes.length) return;
+        fakes.splice(selected, 1);
+        selected = fakes.length - 1;
+        update();
+    }
+
+    const valueAt = event => {
+        const box = stage.getBoundingClientRect();
+        return clamp((event.clientX - box.left - 12) / (box.width - 24) * 2 * LIMIT - LIMIT);
+    };
+    stage.addEventListener('pointerdown', event => {
+        // Tapping plants a pile, also on top of another one. Dragging a pile moves it.
+        const box = stage.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top;
+        const reach = event.pointerType === 'touch' ? 20 : 11;
+        let hit = -1, nearest = reach;
+        stage.querySelectorAll('.fake').forEach(d => {
+            const away = Math.hypot(d.dataset.x - x, d.dataset.y - y);
+            if (away < nearest) { nearest = away; hit = +d.dataset.pile; }
+        });
+        tapped = hit >= 0 ? event.clientX : null;
+        if (hit >= 0) selected = hit;
+        else if (!add(valueAt(event))) return;
+        dragging = true;
+        stage.setPointerCapture(event.pointerId);
+        update();
+    });
+    stage.addEventListener('pointermove', event => {
+        if (!dragging) {
+            if (event.pointerType === 'touch') return;
+            hover = valueAt(event);
+            if (!frame) frame = requestAnimationFrame(tick);
+            return;
+        }
+        if (tapped !== null && Math.abs(event.clientX - tapped) < 4) return;
+        tapped = null;
+        fakes[selected] = valueAt(event);
+        update();
+    });
+    const release = event => {
+        if (!dragging) return;
+        dragging = false;
+        if (event.type === 'pointerup' && tapped !== null) add(fakes[selected]);
+        hover = event.pointerType === 'touch' ? null : valueAt(event);
+        update();
+    };
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('pointerleave', () => {
+        hover = null;
+        if (!frame) frame = requestAnimationFrame(tick);
+    });
+    stage.addEventListener('keydown', event => {
+        const step = { ArrowLeft: -0.2, ArrowRight: 0.2 }[event.key];
+        if (event.key === 'Enter') add(fakes.length ? fakes[selected] : 3);
+        else if (event.key === 'Delete' || event.key === 'Backspace') undo();
+        else if (step && fakes.length) fakes[selected] = clamp(fakes[selected] + step);
+        else return;
+        event.preventDefault();
+        update();
+    });
+    $('undo').addEventListener('click', undo);
+    $('clear').addEventListener('click', () => { wipe(); update(); });
+    $('fresh').addEventListener('click', newData);
+    $('next').addEventListener('click', () => { wipe(); choose(+$('next').dataset.level); });
+
+    const card = (id, i, note) => `<button type="button" class="contender" id="${id}${i}" style="--c:${ESTIMATES[i].color}">${ESTIMATES[i].name}<small>${note}</small></button>`;
+    $('levels').innerHTML = ESTIMATES.map((_, i) => card('level', i, '')).join('');
+    ESTIMATES.forEach((_, i) => $('level' + i).addEventListener('click', () => { wipe(); choose(i); }));
+
+    /* Settings of the chosen estimate */
+    const KNOBS = {
+        base: ['Start from the', BASES], shape: ['Weights', SHAPES],
+    };
+    const describeSetting = (i, bad) => ['', `K = ${blocksFor(bad)}`, `k = ${trimFor(bad)}`, `${SHAPES[settings.shape][0].split(',')[0]}, η = ${etaFor(bad)}`, ''][i];
+    const RULES = ['', bad => `<em>K</em> = 2|<em>O</em>| + 3 = <b>${blocksFor(bad)}</b> blocks`, bad => `cuts <em>k</em> = |<em>O</em>| + 3 = <b>${trimFor(bad)}</b> per side`, bad => `<em>η</em> = |<em>O</em>| + 3 = <b>${etaFor(bad)}</b>`, ''];
+    function showSettings() {
+        $('settings').innerHTML = '<span id="rule"></span>' + ESTIMATES[focus].knobs.map(id => {
+            const [label, options] = KNOBS[id];
+            return `<label>${label} <select id="${id}">${Object.keys(options).map(key => `<option value="${key}"${key === settings[id] ? ' selected' : ''}>${options[key][0].replace('<', '&lt;')}</option>`).join('')}</select></label>`;
+        }).join('');
+        ESTIMATES[focus].knobs.forEach(id => $(id).addEventListener('input', () => {
+            settings[id] = $(id).value;
+            resetScores();
+            update();
+            showWorld();
+        }));
+    }
+
+    /* Game 2: a race over many samples. Every kind of data has true mean 0. */
+    const student = df => normal() / Math.sqrt(sum(Array.from({ length: df }, () => normal() ** 2)) / df);
+    const many = draw => Array.from({ length: N }, draw);
+    const shuffle = xs => {
+        for (let i = xs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [xs[i], xs[j]] = [xs[j], xs[i]];
+        }
+        return xs;
+    };
+    const WORLDS = [ // name, description, sample, half-width of the histograms, |O|
+        ['Bell curve', 'Well-behaved measurements, with no surprises.', () => many(normal), 0.4, 0],
+        ['Wild swings', 'Mostly ordinary values, with a huge one now and then, on either side.', () => many(() => student(2)), 0.8, 0],
+        ['Lopsided', 'Like incomes: many small values and a few large ones on one side.', () => many(() => Math.exp(normal()) - Math.exp(0.5)), 0.8, 0],
+        ['Broken sensor', 'Good measurements, but 20 of the 400 always read 5.', () => shuffle(many(normal).map((x, i) => i < 20 ? 5 : x)), 0.6, 20],
+        ['Sabotage', 'Good measurements, but someone set 80 of the 400 to 5.', () => shuffle(many(normal).map((x, i) => i < 80 ? 5 : x)), 1.5, 80],
+    ];
+    const RUNS = 1000, BINS = 100, RANGE = 6, LANE = 62, CLOSE = 1.05;
+    let world = 0, race = 0;
+
+    function showWorld() {
+        race++;
+        WORLDS.forEach((_, i) => $('world' + i).setAttribute('aria-pressed', i === world));
+        $('world-note').textContent = WORLDS[world][1];
+        ESTIMATES.forEach((_, i) => {
+            $('bet' + i).setAttribute('aria-pressed', false);
+            $('bet' + i).querySelector('small').textContent = describeSetting(i, WORLDS[world][4]) || '\u00a0';
+        });
+        $('track').hidden = true;
+        $('verdict').textContent = '';
+    }
+
+    function startRace(choice) {
+        const me = ++race, start = performance.now(), span = WORLDS[world][3];
+        const lanes = ESTIMATES.map(() => ({ errors: [], bins: Array(BINS).fill(0), miss: 0 }));
+        ESTIMATES.forEach((_, i) => $('bet' + i).setAttribute('aria-pressed', i === choice));
+        $('verdict').textContent = '';
+        $('track').hidden = false;
+        $('board').style.height = `${5 * LANE}px`;
+        $('board').innerHTML = ESTIMATES.map((e, i) => `<div class="runner" id="runner${i}" style="--c:${e.color};transform:translateY(${i * LANE}px)">` +
+            `<div><strong>${e.name}</strong><small>${i === choice ? 'your bet' : ''}</small></div>` +
+            `<svg viewBox="0 0 ${BINS} 40" preserveAspectRatio="none" aria-hidden="true"><path fill="${e.color}"/><line x1="${BINS / 2}" y1="0" x2="${BINS / 2}" y2="40" stroke="#1e293b" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>` +
+            `<div class="miss"><small>95% <span>of errors</span> under</small><b></b></div></div>`).join('');
+        let done = 0, last = 0;
+
+        function run(now) {
+            if (me !== race) return;
+            // One by one at first, then faster and faster: about four seconds in all.
+            const t = calm ? Infinity : Math.max(0, now - start) / 1000; // the first frame can predate the click
+            const goal = Math.min(RUNS, t < 1.6 ? 1 + Math.floor(t * 7) : Math.floor(12 + 210 * (t - 1.6) ** 2));
+            let sample, values;
+            const pause = performance.now() + 9; // leave time to draw, so slower computers just take longer
+            while (done < goal && performance.now() < pause) {
+                sample = WORLDS[world][2]();
+                values = ESTIMATES.map(e => e.run(sample, WORLDS[world][4]).value);
+                values.forEach((v, i) => {
+                    lanes[i].errors.push(Math.abs(v));
+                    lanes[i].bins[clamp(Math.floor((v + span) / (2 * span) * BINS), 0, BINS - 1)]++;
+                });
+                done++;
+            }
+            if (sample) {
+                drawSample(sample, values, done);
+                lanes.forEach((lane, i) => {
+                    const top = Math.max(4, ...lane.bins);
+                    $('runner' + i).querySelector('path').setAttribute('d', lane.bins.map((b, j) => b ? `M${j} 40v${(-38 * b / top).toFixed(1)}h0.9V40z` : '').join(''));
+                });
+            }
+            if (done === RUNS || now - last > 250) {
+                last = now;
+                lanes.forEach((lane, i) => {
+                    lane.miss = [...lane.errors].sort((a, b) => a - b)[Math.floor(0.95 * lane.errors.length)];
+                    $('runner' + i).querySelector('b').textContent = lane.miss.toFixed(3);
+                });
+                if (done >= 12) ranking().forEach((i, place) => { $('runner' + i).style.transform = `translateY(${place * LANE}px)`; });
+            }
+            if (done < RUNS) requestAnimationFrame(run);
+            else finish();
+        }
+        const ranking = () => lanes.map((_, i) => i).sort((a, b) => lanes[a].miss - lanes[b].miss);
+        function finish() {
+            // Differences of a few percent are noise at this number of samples.
+            const order = ranking(), winners = order.filter(i => lanes[i].miss <= CLOSE * lanes[order[0]].miss);
+            const names = winners.map(i => ESTIMATES[i].name.toLowerCase());
+            winners.forEach(i => $('runner' + i).classList.add('winner'));
+            const listed = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+            const outcome = names.length > 1 ? `Too close to call between ${listed}.` : `The winner is ${names[0] === 'shrinkage' ? '' : 'the '}${listed}.`;
+            $('verdict').innerHTML = `<strong>${winners.includes(choice) ? 'You won the bet.' : 'You lost the bet.'}</strong> ${outcome} ` +
+                'Try another kind of data: no estimate wins everywhere.';
+        }
+        requestAnimationFrame(run);
+    }
+
+    function drawSample(sample, values, done) {
+        const svg = $('sample'), W = svg.clientWidth || 960, x = v => 12 + (clamp(v, -RANGE, RANGE) + RANGE) / (2 * RANGE) * (W - 24);
+        svg.innerHTML = `<text x="12" y="13" class="caption">sample ${done.toLocaleString('en')} of ${RUNS.toLocaleString('en')}</text><line x1="12" y1="36" x2="${W - 12}" y2="36" stroke="#cbd5e1"/>` +
+            sample.map(v => `<circle cx="${x(v).toFixed(1)}" cy="36" r="4" fill="#64748b" fill-opacity="0.16"/>`).join('') +
+            values.map((v, i) => `<path d="M${x(v).toFixed(1)} 44l-5 10h10z" fill="${ESTIMATES[i].color}"/>`).join('');
+    }
+
+    $('worlds').innerHTML = WORLDS.map(([name], i) => `<button type="button" class="btn" id="world${i}">${name}</button>`).join('');
+    WORLDS.forEach((_, i) => $('world' + i).addEventListener('click', () => { world = i; showWorld(); }));
+    $('bets').innerHTML = ESTIMATES.map((_, i) => card('bet', i, '')).join('');
+    ESTIMATES.forEach((_, i) => $('bet' + i).addEventListener('click', () => startRace(i)));
+
+    stage.style.height = `${HEIGHT}px`;
+    window.addEventListener('resize', () => { shown = null; if (!frame) frame = requestAnimationFrame(tick); });
+    showSettings();
+    newData();
+    showWorld();
+})();
+</script>
+</body>
+</html>

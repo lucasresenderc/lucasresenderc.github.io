@@ -1,0 +1,5 @@
+# All crawlers are welcome, including those that collect AI training data.
+User-agent: *
+Allow: /
+
+Sitemap: https://lucasresenderc.github.io/sitemap.xml

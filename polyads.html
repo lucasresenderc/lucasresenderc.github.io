@@ -3,607 +3,243 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Statistical Inference in Large Multi-way Networks | Lucas Resende</title>
-
+    <title>polyads: Python package for sparse networks with fixed effects | Lucas Resende</title>
+    <meta name="description" content="polyads is a Python package for estimation and inference in sparse multi-way networks. It removes fixed effects instead of estimating them, for counts, binary, binomial and other non-negative outcomes.">
+    <link rel="canonical" href="https://lucasresenderc.github.io/polyads.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="polyads: inference on sparse multi-way networks in Python">
+    <meta property="og:description" content="polyads is a Python package for estimation and inference in sparse multi-way networks. It removes fixed effects instead of estimating them, for counts, binary, binomial and other non-negative outcomes.">
+    <meta property="og:url" content="https://lucasresenderc.github.io/polyads.html">
     <link rel="icon" type="image/png" href="fav.png" sizes="32x32">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.2/css/academicons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/stackoverflow-dark.min.css">
-
-    <style>
-        :root {
-            --primary-color: #7f1d1d;
-            --primary-dark: #450a0a;
-            --text-dark: #1e293b;
-            --text-light: #64748b;
-            --card-bg: #f8fafc;
-            --border-color: #e2e8f0;
-            --max-width: 850px;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: var(--text-dark);
-            line-height: 1.6;
-            background-color: #ffffff;
-            padding: 3rem 1.5rem;
-        }
-
-        .container { max-width: var(--max-width); margin: 0 auto; }
-
-        .page-header {
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-light);
-            text-decoration: none;
-            margin-bottom: 1.5rem;
-            transition: color 0.2s;
-        }
-
-        .back-link:hover { color: var(--primary-color); }
-
-        .page-header h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-            margin-bottom: 0.5rem;
-        }
-
-        .page-meta {
-            font-size: 1rem;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
-        .page-meta strong { color: var(--text-dark); font-weight: 600; }
-
-        nav {
-            position: sticky;
-            top: 0;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(6px);
-            padding: 1rem 0;
-            margin-bottom: 3rem;
-            border-bottom: 1px solid var(--border-color);
-            z-index: 100;
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: color 0.2s;
-        }
-
-        nav a:hover { color: var(--primary-color); }
-
-        section {
-            margin-bottom: 4rem;
-            scroll-margin-top: 5rem;
-        }
-
-        h2 {
-            font-size: 1.4rem;
-            color: var(--text-dark);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.4rem;
-            border-bottom: 2px solid var(--primary-color);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        h3 {
-            font-size: 1.05rem;
-            color: var(--primary-color);
-            margin: 2rem 0 1rem 0;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-        }
-
-        p { margin-bottom: 1.25rem; text-align: justify; }
-
-        a {
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        a:hover { color: var(--primary-dark); }
-
-        .inline-links {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.35rem 0.75rem;
-            background-color: #ffffff;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid var(--primary-color);
-            border-radius: 4px;
-            transition: all 0.2s;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-color);
-            color: #ffffff;
-        }
-
-        .summary-card {
-            padding: 1.5rem;
-            background-color: var(--card-bg);
-            border-left: 3px solid var(--primary-color);
-            border-radius: 0 6px 6px 0;
-            margin-bottom: 1.5rem;
-        }
-
-        .workflow-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .workflow-card {
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 1.25rem;
-            background-color: #ffffff;
-        }
-
-        .workflow-card h4 {
-            font-size: 0.95rem;
-            color: var(--primary-color);
-            margin-bottom: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-
-        .workflow-card p:last-child {
-            margin-bottom: 0;
-        }
-
-        .complexity-note {
-            padding: 1.25rem 1.5rem;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            margin-bottom: 1.5rem;
-        }
-
-        .complexity-note p:last-child {
-            margin-bottom: 0;
-        }
-
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .video-placeholder {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            color: var(--text-light);
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .video-placeholder i {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            opacity: 0.6;
-        }
-
-        .video-placeholder span {
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        .video-caption {
-            font-size: 0.9rem;
-            color: var(--text-light);
-            margin-top: 0.75rem;
-            font-style: italic;
-        }
-
-        pre {
-            margin-bottom: 1.25rem;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        pre code.hljs {
-            display: block;
-            padding: 1.25rem;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            overflow-x: auto;
-            border-radius: 6px;
-        }
-
-        code {
-            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-        }
-
-        p code, li code {
-            background-color: var(--card-bg);
-            padding: 0.15rem 0.4rem;
-            border-radius: 3px;
-            font-size: 0.88em;
-            color: var(--primary-dark);
-        }
-
-        ul.doc-list {
-            list-style-type: none;
-            margin-bottom: 1.25rem;
-        }
-
-        ul.doc-list li {
-            margin-bottom: 0.6rem;
-            padding-left: 1.25rem;
-            position: relative;
-        }
-
-        ul.doc-list li::before {
-            content: "▪";
-            color: var(--primary-color);
-            position: absolute;
-            left: 0;
-            font-size: 0.85rem;
-            top: -1px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-        }
-
-        th, td {
-            border: 1px solid var(--border-color);
-            padding: 0.65rem 0.85rem;
-            text-align: left;
-        }
-
-        th {
-            background-color: var(--card-bg);
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .citation-block {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 1.25rem;
-            font-size: 0.85rem;
-            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-            line-height: 1.6;
-            overflow-x: auto;
-            white-space: pre-wrap;
-        }
-
-        .footnote-quote {
-            text-align: center;
-            font-style: italic;
-            color: var(--text-light);
-            padding: 2.5rem 0;
-            border-top: 1px solid var(--border-color);
-            margin-top: 3rem;
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 650px) {
-            body { padding: 1.5rem 1rem; }
-            .page-header h1 { font-size: 1.6rem; }
-            nav { justify-content: center; gap: 1rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "polyads",
+  "url": "https://lucasresenderc.github.io/polyads.html",
+  "description": "polyads is a Python package for estimation and inference in sparse multi-way networks. It removes fixed effects instead of estimating them, for counts, binary, binomial and other non-negative outcomes.",
+  "programmingLanguage": "Python",
+  "codeRepository": "https://github.com/lucasresenderc/polyads",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "sameAs": "https://pypi.org/project/polyads/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://lucasresenderc.github.io/#person",
+    "name": "Lucas Resende",
+    "url": "https://lucasresenderc.github.io/",
+    "sameAs": "https://orcid.org/0000-0001-6188-299X"
+  },
+  "citation": {
+    "@id": "https://lucasresenderc.github.io/papers/multi-way-networks.html#article"
+  }
+}
+    </script>
 </head>
 <body>
-
-<div class="container">
-
-    <div class="page-header">
+<main class="container">
+    <header class="page-header with-nav">
         <a href="index.html#research" class="back-link"><i class="fas fa-arrow-left"></i> Back to Research</a>
-        <h1>Statistical Inference in Large Multi-way Networks</h1>
-        <div class="page-meta">
-            <strong>Lucas Resende</strong>, Guillaume Lecué, Lionel Wilner, and Philippe Choné
-        </div>
+        <h1>polyads</h1>
+        <p class="lead">Estimate how covariates affect the links of a sparse network, with many fixed effects and none of them estimated.</p>
         <div class="inline-links">
-            <a href="https://arxiv.org/abs/2512.02203" target="_blank" class="btn"><i class="ai ai-arxiv"></i> Paper on arXiv</a>
-            <a href="https://github.com/lucasresenderc/polyads" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub Repository</a>
-            <a href="https://pypi.org/project/polyads" target="_blank" class="btn"><i class="fab fa-python"></i> PyPI Package</a>
+            <a href="https://github.com/lucasresenderc/polyads" class="btn primary"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://pypi.org/project/polyads" class="btn"><i class="fab fa-python"></i> PyPI</a>
+            <a href="papers/multi-way-networks.html" class="btn"><i class="fas fa-book-open"></i> Paper summary</a>
+            <a href="https://arxiv.org/abs/2512.02203" class="btn"><i class="ai ai-arxiv"></i> arXiv</a>
         </div>
-    </div>
+    </header>
 
     <nav>
-        <a href="#paper">Paper</a>
-        <a href="#paper-video">Paper Talk</a>
-        <a href="#package-video">Package Demo</a>
-        <a href="#documentation">Documentation</a>
+        <a href="#why">Why polyads</a>
+        <a href="#quick-start">Quick start</a>
+        <a href="#guide">Guide</a>
+        <a href="#example">Example</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#videos">Videos</a>
+        <a href="#citation">Citation</a>
     </nav>
 
-    <!-- Paper -->
-    <section id="paper">
-        <h2>Paper</h2>
-        <div class="summary-card">
-            <p>We propose a new method to estimate structural parameters in multi-way networks while controlling for rich structures of fixed effects. The method is based on a series of classification tasks and is agnostic to both the number and structure of fixed effects. In contrast to full maximum likelihood approaches, our estimator does not suffer from the incidental parameter problem. For sparsely connected networks, it is also computationally faster than PPML. We provide empirical evidence that our estimator yields more reliable confidence intervals than PPML and its bias-correction strategies. These improvements hold even under model misspecification and are more pronounced in sparse settings. While PPML remains competitive in dense, low-dimensional data, our approach offers a robust alternative for multi-way models that scales efficiently with sparsity. The method is applied to study the causal effect of a policy reform on spatial accessibility to health care in France.
-            </p>
-        </div>
-        <div class="inline-links">
-            <a href="https://arxiv.org/abs/2512.02203" target="_blank" class="btn"><i class="ai ai-arxiv"></i> Read on arXiv</a>
-            <a href="https://arxiv.org/pdf/2512.02203" target="_blank" class="btn"><i class="fas fa-file-pdf"></i> Download PDF</a>
-        </div>
-    </section>
-
-    <!-- Paper Video -->
-    <section id="paper-video">
-        <h2>Paper Presentation</h2>
-        <p>A short overview of the method.</p>
-        <div class="video-wrapper" id="paper-video-embed">
-            <div class="video-placeholder">
-                <i class="fab fa-youtube"></i>
-                <span>Video coming soon</span>
+    <section id="why">
+        <h2>Why polyads</h2>
+        <p>Sales between firms, visits of patients to doctors and exports by country, partner and year are all <strong>multi-way networks</strong>: outcomes indexed by two or more dimensions. Fixed effects control for unobserved differences between units, but their number grows with the data. Estimating them can bias the coefficient you care about. This is the <strong>incidental parameter problem</strong>, and it affects Poisson pseudo-maximum likelihood (PPML) in three-way models.</p>
+        <p>The package extends difference-in-differences. A <strong>polyad</strong> picks two values in each of the D dimensions, which gives 2<sup>D</sup> cells with alternating signs. Compared this way, the fixed effects cancel, so their errors cannot reach your coefficients. Only <em>active</em> polyads carry information, and in sparse data there are few of them.</p>
+        <div class="two-up">
+            <div class="panel">
+                <h4>Use it when</h4>
+                <ul class="doc-list">
+                    <li>most combinations have a zero outcome;</li>
+                    <li>the model has many fixed effects, in two or more dimensions;</li>
+                    <li>you want reliable confidence intervals for the coefficients.</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h4>Choose another tool when</h4>
+                <ul class="doc-list">
+                    <li>the data are dense: the cost is quadratic in the number of links;</li>
+                    <li>you need the fixed effects themselves, or predictions. Packages such as <code>pyfixest</code>, <code>fixest</code> and <code>ppmlhdfe</code> estimate them.</li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <!-- Package Video -->
-    <section id="package-video">
-        <h2>Python Package Demo</h2>
-        <p>
-            A demonstration of the Python package.
-        </p>
-        <div class="video-wrapper" id="package-video-embed">
-            <div class="video-placeholder">
-                <i class="fab fa-youtube"></i>
-                <span>Video coming soon</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Documentation -->
-    <section id="documentation">
-        <h2>Package Documentation</h2>
-        <p>
-            <strong>polyads</strong> estimates multi-way gravity models with arbitrary fixed-effect structures (two-way, three-way, four-way, and beyond). It is designed for count data on sparse networks where standard PPML breaks down.
-        </p>
-
-        <h3>Installation</h3>
+    <section id="quick-start">
+        <h2>Quick start</h2>
         <pre><code class="language-bash">pip install polyads</code></pre>
-        <p>Or install the latest development version from GitHub:</p>
-        <pre><code class="language-bash">pip install git+https://github.com/lucasresenderc/polyads.git</code></pre>
-
-        <h3>Two Workflows</h3>
-        <p>
-            Estimation always requires a sparse <code>DataFrame</code> of indices and counts. The main design choice is how covariates are supplied:
-        </p>
-        <div class="workflow-grid">
-            <div class="workflow-card">
-                <h4>1. Features in memory</h4>
-                <p>
-                    Use when the full feature array <code>X</code> fits in RAM. Pass a dense <code>D</code>-dimensional array of shape <code>(n₁, n₂, …, p)</code> to <code>fit(..., X=X)</code>. This is the simplest path for moderate problem sizes.
-                </p>
-            </div>
-            <div class="workflow-card">
-                <h4>2. Features on the fly</h4>
-                <p>
-                    Use when <code>X</code> is too large to fit in memory or even compute. Pass a callback <code>eval_X</code> that maps an index tuple to its feature vector; features are computed only when needed.
-                </p>
-            </div>
-        </div>
-        <p>
-            In both cases, <code>df</code> lists the cells entering the likelihood (index columns plus a count column). You never need to store the full <code>D</code>-way tensor of outcomes in memory.
-        </p>
-
-        <h3>Case 1 — Features in Memory</h3>
+        <p>This simulates three-way counts with true coefficients 1 and −0.5, then estimates them:</p>
         <pre><code class="language-python">import numpy as np
-import pandas as pd
-from polyads.model import PolyadEstimator
-from polyads.data import generate_data
+from polyads import PolyadEstimator, generate_data
 
-# Synthetic three-way gravity data
-beta_true = np.array([1.0, -0.5])
 df, X = generate_data(
-    seed=1,
-    n_ds=(100, 100, 100),
-    c=-5,
-    shape=np.inf,
-    beta=beta_true,
-    groups=[[0, 1], [0, 2], [1, 2]],
+    seed=1, n_ds=(40, 40, 40), c=-4,
+    shape=np.inf, beta=np.array([1.0, -0.5]),
 )
 
-columns = df.columns.tolist()
-estimator = PolyadEstimator(use_tqdm=True)
-estimator.fit(
-    df=df,
-    indices=columns[:-1],
-    values=columns[-1],
-    beta_init=np.zeros(2),
-    X=X,
-)
+est = PolyadEstimator(loss="poisson_multiclass")
+est.fit(df, ["i_0", "i_1", "i_2"], "Y", X=X)
+est.summary()</code></pre>
+        <pre class="output">Fixed Effects: (i_0,i_1), (i_0,i_2), (i_1,i_2)
+Converged: True
+Number of Positive Edges: 2237
+Number of Active Polyads: 1474
 
-estimator.summary()</code></pre>
-
-        <h3>Case 2 — Features via <code>eval_X</code></h3>
-        <p>
-            For sparse networks for which covariates do not fit in memory (or would require too much time to compute), provide a function that returns the covariates for any index encountered during estimation:
-        </p>
-        <pre><code class="language-python">def compute_features(indices):
-    i, j, t = indices
-    return np.array([
-        np.log(distance[i, j]),
-        fta_indicator[i, j, t],
-        border[i, j],
-    ])
-
-estimator.fit(
-    df=df,
-    indices=['i', 'j', 't'],
-    values='y',
-    beta_init=np.zeros(3),
-    eval_X=compute_features,  # pass eval_X instead of X
-)</code></pre>
-        <p>
-            Use <code>X</code> or <code>eval_X</code>, not both. The callback must be pure and fast enough to be called many times.
-        </p>
-
-        <h3>Examples by Dimension</h3>
-        <h4 style="font-size: 0.95rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: var(--text-dark);">Two-way (trade)</h4>
-        <pre><code class="language-python"># Bilateral trade: log λ_ij = β'X_ij + u_i + v_j
-estimator.fit(
-    df=df,
-    indices=['exporter', 'importer'],
-    values='flow',
-    beta_init=np.zeros(p),
-    X=features,
-)</code></pre>
-
-        <h4 style="font-size: 0.95rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: var(--text-dark);">Three-way (panel)</h4>
-        <pre><code class="language-python"># Trade panel: log λ_ijt = β'X_ijt + u_ij + v_it + w_jt
-estimator.fit(
-    df=df,
-    indices=['exporter', 'importer', 'year'],
-    values='flow',
-    beta_init=np.zeros(p),
-    X=features,
-)</code></pre>
-
-        <h3>Data Format</h3>
-        <p>
-            <code>df</code> is a long-format table: one row per cell in the support (non-negative edges), with index columns and a count column (non-negative integers). Zeros may appear among the stored rows; the full <code>N</code>-sized tensor need not be constructed.
-        </p>
-        <pre><code class="language-python">df = pd.DataFrame({
-    'i1': [0, 0, 1, ...],
-    'i2': [0, 1, 0, ...],
-    'y':  [5, 0, 3, ...],
-})</code></pre>
-        <p>
-            <strong>Case 1:</strong> <code>X</code> has shape <code>(n₁, n₂, …, p)</code> (e.g., <code>(n₁, n₂, n₃, p)</code> for three-way models).<br>
-            <strong>Case 2:</strong> omit <code>X</code> and supply <code>eval_X(indices) → ℝ^p</code> instead.
-        </p>
-
-        <h3>Polyads vs. PPML</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Method</th>
-                    <th>Complexity</th>
-                    <th>Best for</th>
-                    <th>Pros</th>
-                    <th>Cons</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Polyads</strong></td>
-                    <td>O(|E|²)</td>
-                    <td>D ≥ 3, sparse networks</td>
-                    <td>Valid inference; Faster for sparse networks</td>
-                    <td>Quadratic in |E|; costly when dense</td>
-                </tr>
-                <tr>
-                    <td><strong>PPML</strong></td>
-                    <td>O(N)</td>
-                    <td>D = 2, dense panels</td>
-                    <td>Linear runtime for dense networks</td>
-                    <td>Biased CIs for D ≥ 3; requires all edges (incl. zeros)</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h3>Citation</h3>
-        <div class="citation-block">@misc{resende2025polyads,
-      title={Statistical Inference in Large Multi-way Networks},
-      author={Lucas Resende and Guillaume Lecué and Lionel Wilner and Philippe Choné},
-      year={2025},
-      eprint={2512.02203},
-      archivePrefix={arXiv},
-      primaryClass={econ.EM},
-      url={https://arxiv.org/abs/2512.02203},
-}</div>
-
-        <div class="inline-links" style="margin-top: 1.5rem;">
-            <a href="https://github.com/lucasresenderc/polyads" target="_blank" class="btn"><i class="fab fa-github"></i> Full README on GitHub</a>
-            <a href="https://pypi.org/project/polyads" target="_blank" class="btn"><i class="fab fa-python"></i> Install from PyPI</a>
-        </div>
+       coef   std err          z  P&gt;|z|      [2.5%     97.5%]
+0  0.909554  0.048704  18.674998    0.0   0.814095  1.005013
+1 -0.474661  0.048255  -9.836522    0.0  -0.569239 -0.380083</pre>
+        <p>Only 3.5% of the 64,000 cells are links, and 1,474 polyads out of about 475 million possible ones carry all the information. The first fit after installation takes longer, because the code is compiled then.</p>
     </section>
 
-    <div class="footnote-quote">
-        <a href="index.html">← Back to homepage</a>
-    </div>
+    <section id="guide">
+        <h2>Guide</h2>
 
-</div>
+        <h3>Prepare the data</h3>
+        <p><code>df</code> has one row per cell: one column per dimension and one for the outcome. Rows with a zero outcome may be omitted, and a cell cannot have two rows. The dimension columns must contain the codes 0, 1, 2, …, which are positions in <code>X</code>. To create them from names:</p>
+        <pre><code class="language-python">df["i"], exporters = pd.factorize(df["exporter"])
+df["j"], importers = pd.factorize(df["importer"])</code></pre>
+        <p>Covariates are needed for cells with a zero outcome too. Pass an array <code>X</code> of shape <code>(n₁, …, n_D, p)</code>. A dimension along which no covariate varies may have length 1.</p>
 
-<script>
-    // Replace with your YouTube video IDs once uploaded (e.g. 'dQw4w9WgXcQ')
-    const VIDEOS = {
-        paper: 'Fjraee9ZT7w',
-        package: 'ZveK-qjhMSs',
-    };
+        <h3>Choose the estimator</h3>
+        <div class="table-scroll"><table>
+            <thead><tr><th>loss</th><th>Outcome</th><th>Estimator</th></tr></thead>
+            <tbody>
+                <tr><td><code>poisson_multiclass</code></td><td>Counts (default)</td><td>Conditional likelihood, full orbit</td></tr>
+                <tr><td><code>poisson_binary</code></td><td>Counts</td><td>Conditional likelihood, midpoint split</td></tr>
+                <tr><td><code>poisson_binary_balanced</code></td><td>Counts</td><td>Conditional likelihood, balanced split</td></tr>
+                <tr><td><code>bernoulli</code></td><td>0 or 1</td><td>Conditional likelihood</td></tr>
+                <tr><td><code>binomial</code></td><td>Successes out of known <code>trials</code></td><td>Conditional likelihood</td></tr>
+                <tr><td><code>gmm_unleveled</code></td><td>Any non-negative value</td><td>Moment condition</td></tr>
+                <tr><td><code>gmm_leveled</code></td><td>Any non-negative value</td><td>Moment condition, for non-negative covariates</td></tr>
+            </tbody>
+        </table></div>
+        <p>The moment estimators only need the mean to be right, not the whole distribution. The price is precision: in simulated Poisson data they were three to five times as dispersed, and their intervals were too narrow. Their result can depend on the starting point, so try more than one <code>beta_init</code>.</p>
+        <p>If the number of trials is known and small, use <code>binomial</code>. With 5 trials per cell, the Poisson loss gave estimates about 14% too close to zero, without any warning.</p>
 
-    function embedVideo(containerId, videoId) {
-        if (!videoId) return;
-        const container = document.getElementById(containerId);
-        container.innerHTML =
-            '<iframe src="https://www.youtube.com/embed/' + videoId + '" ' +
-            'title="YouTube video" allow="accelerometer; autoplay; clipboard-write; ' +
-            'encrypted-media; gyroscope; picture-in-picture; web-share" ' +
-            'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
+        <h3>Choose the fixed effects</h3>
+        <p>By default, the package removes one fixed effect for every combination of D − 1 dimensions. This also removes any covariate that does not vary with every dimension, such as distance in a panel. If your model has fewer fixed effects, list them:</p>
+        <pre><code class="language-python"># log E(Y_ijt) = β x_ij + α_it + γ_j
+est.fit(
+    df, ["i", "j", "t"], "Y",
+    X=x,                               # shape (n_i, n_j, 1, 1)
+    fixed_effects=[("i", "t"), "j"],
+)</code></pre>
+        <p>The package finds the comparisons that cancel these effects and uses them all. With many links you can save time by choosing one with <code>comparisons</code>. <strong>Do not leave out a fixed effect that belongs in the model:</strong> the estimates can be biased without any warning.</p>
 
-    embedVideo('paper-video-embed', VIDEOS.paper);
-    embedVideo('package-video-embed', VIDEOS.package);
-</script>
+        <h3>Work with large networks</h3>
+        <p>When <code>X</code> does not fit in memory, pass a function that computes the covariates of a cell. It is only called for cells that belong to an active polyad:</p>
+        <pre><code class="language-python">def compute_features(indices, D_cities, patient_city, doctor_city):
+    i, j, t = indices
+    return np.array([D_cities[patient_city[i], doctor_city[j]] * (t &gt;= 4)])
+
+est.fit(
+    df, ["i", "j", "t"], "Y",
+    eval_X=compute_features,
+    eval_kwargs={
+        "D_cities": D_cities,
+        "patient_city": patient_city,
+        "doctor_city": doctor_city,
+    },
+)</code></pre>
+        <p>With <code>eval_X_batched=True</code>, the function receives many cells at once, one per row, which can be faster.</p>
+
+        <h3>Read the results</h3>
+        <p>Estimates are in <code>est.beta_</code> and their covariance matrix in <code>est.var_</code>. Check three lines of the summary in every fit:</p>
+        <ul class="doc-list">
+            <li><strong>Converged.</strong> If it says <code>False</code>, do not use the estimates.</li>
+            <li><strong>Number of Positive Edges.</strong> It tells you how sparse the network is.</li>
+            <li><strong>Number of Active Polyads.</strong> A small number warns that the network may be too sparse for the model.</li>
+        </ul>
+        <p>“Singular Hessian” means that the data cannot separate the coefficients, for example because of collinear covariates. If <code>max_n_polyads</code> is reached, the polyads used are not a random sample: fit the model on random subsets of the units instead.</p>
+    </section>
+
+    <section id="example">
+        <h2>Example: free short bike trips in Pittsburgh</h2>
+        <p>In September 2017, Pittsburgh’s bike-share system made trips of up to 15 minutes free for holders of the local transit card. Did trips shift toward nearby destinations? The data are trips between 49 stations over eight quarters: 127,992 trips in 19,208 cells, 55% of which are links. Fixed effects for each route, each origin and quarter, and each destination and quarter absorb everything else.</p>
+        <div class="table-scroll"><table>
+            <thead><tr><th>Outcome</th><th>Estimator</th><th>Effect per km (SE)</th></tr></thead>
+            <tbody>
+                <tr><td>Trips</td><td><code>poisson_multiclass</code></td><td>−0.110 (0.013)</td></tr>
+                <tr><td>Trips</td><td><code>gmm_unleveled</code></td><td>−0.085 (0.025)</td></tr>
+                <tr><td>Trips</td><td>PPML (<code>pyfixest</code>)</td><td>−0.095 (0.012)</td></tr>
+                <tr><td>Trips, one year earlier (placebo)</td><td><code>poisson_multiclass</code></td><td>0.010 (0.011)</td></tr>
+            </tbody>
+        </table></div>
+        <p>After the offer, each additional kilometer is associated with about 10% fewer expected trips, relative to before. The placebo shows no earlier shift. The model cannot tell whether the total number of trips rose, because the fixed effects absorb any change common to all routes.</p>
+    </section>
+
+    <section id="benchmarks">
+        <h2>Benchmarks</h2>
+        <p>Average estimates over 100 simulated networks with 3.2 million cells each. “None” means that no fit gave an estimate.</p>
+        <div class="table-scroll"><table>
+            <thead><tr><th>Dimensions</th><th>Links</th><th>True value</th><th>polyads (SD)</th><th>PPML, pyfixest (SD)</th></tr></thead>
+            <tbody>
+                <tr><td>2</td><td>1,802</td><td>1</td><td>1.01 (0.10)</td><td>1.01 (0.10)</td></tr>
+                <tr><td>3</td><td>7,156</td><td>1</td><td>1.03 (0.43)</td><td>1.55 (0.12)</td></tr>
+                <tr><td>3</td><td>14,306</td><td>1</td><td>0.99 (0.12)</td><td>1.18 (0.05)</td></tr>
+                <tr><td>3</td><td>28,594</td><td>1</td><td>1.00 (0.04)</td><td>1.08 (0.03)</td></tr>
+                <tr><td>4</td><td>14,352</td><td>20</td><td>20.02 (0.35)</td><td>None</td></tr>
+                <tr><td>4</td><td>28,690</td><td>20</td><td>19.99 (0.13)</td><td>None</td></tr>
+            </tbody>
+        </table></div>
+        <ul class="doc-list">
+            <li><strong>Two dimensions.</strong> Both methods agree, as theory predicts. In the largest networks, polyads was 1.8 to 13 times faster than <code>pyfixest</code>, with the larger gains in sparser data.</li>
+            <li><strong>Three dimensions.</strong> PPML is biased upward. It is faster in the denser networks: about 1 second against 32 in the densest and largest case.</li>
+            <li><strong>Four dimensions.</strong> With enough links, polyads always gave an estimate, in at most 24 seconds at the median.</li>
+            <li><strong>Limits.</strong> In the sparsest three- and four-way networks, few or no polyads are active and no program gives usable estimates.</li>
+        </ul>
+        <p>Median times for one fit on one core of an Apple M4, with polyads 0.1.0 and pyfixest 0.70.1.</p>
+    </section>
+
+    <section id="videos">
+        <h2>Videos</h2>
+        <h3>The method</h3>
+        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/Fjraee9ZT7w" title="Talk: Statistical Inference in Large Multi-way Networks" loading="lazy" allowfullscreen></iframe></div>
+        <h3>The package</h3>
+        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/ZveK-qjhMSs" title="Demo of the polyads Python package" loading="lazy" allowfullscreen></iframe></div>
+    </section>
+
+    <section id="citation">
+        <h2>How to cite</h2>
+        <p>Lucas Resende, <a href="https://guillaume-lecue.faculty.essec.edu/">Guillaume Lecué</a>, <a href="https://sites.google.com/view/lionelwilner">Lionel Wilner</a> and <a href="https://faculty.crest.fr/pchone/">Philippe Choné</a> (2025). Statistical Inference in Large Multi-way Networks. arXiv preprint arXiv:2512.02203. https://arxiv.org/abs/2512.02203</p>
+        <pre class="citation-block">@misc{resende2025polyads,
+  title = {{Statistical Inference in Large Multi-way Networks}},
+  author = {Lucas Resende and Guillaume Lecué and Lionel Wilner and Philippe Choné},
+  year = {2025},
+  eprint = {2512.02203},
+  archivePrefix = {arXiv},
+  primaryClass = {econ.EM},
+  url = {https://arxiv.org/abs/2512.02203},
+}
+</pre>
+        <p>The multi-way theory for counts is in this paper. The two-way binary and moment estimators build on Graham (2017), Charbonneau (2017) and Jochmans (2017), and the three-way binary case on Muris and Pakel (2025).</p>
+    </section>
+
+    <footer class="footnote-quote"><a href="index.html">← Lucas Resende’s homepage</a></footer>
+</main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
-<script>hljs.highlightAll();</script>
-
+<script>document.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));</script>
 </body>
 </html>

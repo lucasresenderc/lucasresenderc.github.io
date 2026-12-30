@@ -3,7 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucas Resende | Statistician & Researcher</title>
+    <title>Lucas Resende | Statistician &amp; Researcher</title>
+    <meta name="description" content="Lucas Resende is a statistician and CREST research affiliate working on robust statistics, inference in large networks and causal machine learning, with applications in health.">
+    <link rel="canonical" href="https://lucasresenderc.github.io/">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Lucas Resende | Statistician &amp; Researcher">
+    <meta property="og:description" content="Lucas Resende is a statistician and CREST research affiliate working on robust statistics, inference in large networks and causal machine learning, with applications in health.">
+    <meta property="og:url" content="https://lucasresenderc.github.io/">
+    <meta property="og:image" content="https://lucasresenderc.github.io/eu.png">
+    <link rel="alternate" type="application/x-bibtex" href="publications.bib" title="Publications (BibTeX)">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://lucasresenderc.github.io/#page",
+      "url": "https://lucasresenderc.github.io/",
+      "name": "Lucas Resende | Statistician & Researcher",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@id": "https://lucasresenderc.github.io/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lucasresenderc.github.io/#person",
+      "name": "Lucas Resende",
+      "url": "https://lucasresenderc.github.io/",
+      "image": "https://lucasresenderc.github.io/eu.png",
+      "jobTitle": "Research Affiliate",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "CREST"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Instituto de Matemática Pura e Aplicada (IMPA)"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidade Federal de Minas Gerais (UFMG)"
+        }
+      ],
+      "knowsAbout": [
+        "Robust statistics",
+        "Trimmed means",
+        "High-dimensional statistics",
+        "Network formation",
+        "Gravity models",
+        "Causal machine learning"
+      ],
+      "sameAs": [
+        "https://orcid.org/0000-0001-6188-299X",
+        "https://scholar.google.com/citations?user=WNjynOoAAAAJ",
+        "https://github.com/lucasresenderc",
+        "https://www.linkedin.com/in/lucas-resende-matcomp/"
+      ]
+    },
+    {
+      "@type": "CreativeWorkSeries",
+      "name": "Outras Inteligências",
+      "url": "https://www.jornaldaslajes.com.br/colunas/outras-inteligencias",
+      "inLanguage": "pt-BR",
+      "about": "Artificial intelligence",
+      "author": {
+        "@id": "https://lucasresenderc.github.io/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Jornal das Lajes"
+      }
+    }
+  ]
+}
+    </script>
+
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="fav.png" sizes="32x32">
@@ -12,382 +88,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.2/css/academicons.min.css">
 
-    <style>
-        :root {
-            --primary-color: #7f1d1d;   /* Deep Institutional Burgundy / Red */
-            --primary-dark: #450a0a;    /* Darker Maroon */
-            --text-dark: #1e293b;       /* Slate 800 */
-            --text-light: #64748b;      /* Slate 500 */
-            --bg-light: #fef2f2;        /* Very soft red-tinted background tint */
-            --card-bg: #f8fafc;         /* Neutral light gray card background */
-            --border-color: #e2e8f0;    /* Slate 200 */
-            --max-width: 850px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: var(--text-dark);
-            line-height: 1.6;
-            background-color: #ffffff;
-            padding: 3rem 1.5rem;
-        }
-
-        .container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-        }
-
-        /* Profile & Header Block */
-        header {
-            display: flex;
-            align-items: flex-start;
-            gap: 2.5rem;
-            padding-bottom: 2.5rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .header-text {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .header-bio {
-            font-size: 0.98rem;
-            color: var(--text-light);
-            line-height: 1.65;
-            margin-top: 1rem;
-            margin-bottom: 0;
-            text-align: left;
-        }
-
-        .avatar {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border: none;
-            flex-shrink: 0;
-        }
-
-        .header-text h1 {
-            font-size: 2.75rem;
-            color: var(--text-dark);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-        }
-
-        .affiliation {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-top: 0.25rem;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-
-        /* Social Icons Row */
-        .social-icons {
-            display: flex;
-            gap: 1.25rem;
-            list-style: none;
-            margin-top: 1.25rem;
-        }
-
-        .social-icons a {
-            color: var(--text-light);
-            font-size: 1.4rem;
-            transition: color 0.2s, transform 0.2s;
-            text-decoration: none;
-        }
-
-        .social-icons a:hover {
-            color: var(--primary-color);
-            transform: translateY(-2px);
-        }
-
-        /* Navigation Bar */
-        nav {
-            position: sticky;
-            top: 0;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(6px);
-            padding: 1rem 0;
-            margin-bottom: 3.5rem;
-            border-bottom: 1px solid var(--border-color);
-            z-index: 100;
-            display: flex;
-            gap: 1.75rem;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-
-        nav a:hover {
-            color: var(--primary-color);
-        }
-
-        /* Section Settings */
-        section {
-            margin-bottom: 4rem;
-            scroll-margin-top: 5rem;
-        }
-
-        h2 {
-            font-size: 1.4rem;
-            color: var(--text-dark);
-            margin-bottom: 1.75rem;
-            padding-bottom: 0.4rem;
-            border-bottom: 2px solid var(--primary-color);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        h3 {
-            font-size: 1.15rem;
-            color: var(--primary-color);
-            margin: 2.25rem 0 1.25rem 0;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-        }
-
-        a {
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        a:hover {
-            color: var(--primary-dark);
-        }
-
-        p {
-            margin-bottom: 1.25rem;
-            text-align: justify;
-        }
-
-        /* CV Blocks */
-        .timeline-block {
-            margin-bottom: 1.5rem;
-        }
-
-        .row-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.35rem;
-            gap: 1rem;
-        }
-
-        .item-main-title {
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .date-label {
-            font-variant-numeric: tabular-nums;
-            color: var(--text-light);
-            font-weight: 600;
-            min-width: 90px;
-            text-align: right;
-        }
-
-        .item-sub-details {
-            font-size: 0.95rem;
-            color: var(--text-light);
-        }
-
-        /* Research Items Layout */
-        .pub-card {
-            padding: 1.25rem;
-            background-color: var(--card-bg);
-            border-left: 3px solid var(--primary-color);
-            border-radius: 0 6px 6px 0;
-            margin-bottom: 1.25rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .pub-card:hover {
-            transform: translateX(4px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-        }
-
-        .pub-title {
-            font-weight: 700;
-            color: var(--text-dark);
-            font-size: 1.05rem;
-        }
-
-        .pub-authors {
-            font-size: 0.95rem;
-            color: var(--text-dark);
-            margin: 0.25rem 0;
-        }
-
-        .pub-journal {
-            font-size: 0.9rem;
-            font-style: italic;
-            color: var(--primary-color);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .pub-journal + .inline-links {
-            margin-top: 0.5rem;
-        }
-
-        /* Industry Logo Carousel */
-        .logo-carousel {
-            overflow: hidden;
-            margin-top: 1.5rem;
-            padding: 1.5rem 0;
-            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-        }
-
-        .logo-track {
-            display: flex;
-            align-items: center;
-            gap: 3.5rem;
-            width: max-content;
-            animation: logo-scroll 40s linear infinite;
-        }
-
-        .logo-carousel:hover .logo-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes logo-scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .logo-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.65rem;
-            min-width: 140px;
-            flex-shrink: 0;
-        }
-
-        .logo-item img {
-            height: 48px;
-            width: auto;
-            max-width: 120px;
-            object-fit: contain;
-            filter: grayscale(100%);
-            opacity: 0.8;
-            transition: opacity 0.2s;
-        }
-
-        .logo-item:hover img {
-            opacity: 1;
-        }
-
-        .logo-item span {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-light);
-            text-align: center;
-            line-height: 1.3;
-            max-width: 140px;
-        }
-
-        .logo-item .logo-sub {
-            font-weight: 500;
-            font-size: 0.72rem;
-        }
-
-        /* Context Links/Buttons */
-        .inline-links {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-top: 0.75rem;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.25rem 0.65rem;
-            background-color: #ffffff;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            border: 1px solid var(--primary-color);
-            border-radius: 4px;
-            transition: all 0.2s;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-color);
-            color: #ffffff;
-        }
-
-        /* Bulleted Lists */
-        ul.custom-bullet-list {
-            list-style-type: none;
-        }
-
-        ul.custom-bullet-list li {
-            margin-bottom: 0.75rem;
-            padding-left: 1.25rem;
-            position: relative;
-        }
-
-        ul.custom-bullet-list li::before {
-            content: "▪";
-            color: var(--primary-color);
-            position: absolute;
-            left: 0;
-            font-size: 0.85rem;
-            top: -1px;
-        }
-
-        /* Sticky Footer Quote */
-        .footnote-quote {
-            text-align: center;
-            font-style: italic;
-            color: var(--text-light);
-            padding: 2.5rem 0;
-            border-top: 1px solid var(--border-color);
-            margin-top: 5rem;
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 650px) {
-            header { flex-direction: column; align-items: center; text-align: center; gap: 1.25rem; }
-            .header-text h1 { font-size: 2.25rem; }
-            .header-bio { text-align: center; }
-            .social-icons { justify-content: center; }
-            body { padding: 1.5rem 1rem; }
-            .row-item { flex-direction: column; gap: 0.1rem; }
-            .date-label { text-align: left; min-width: auto; }
-            nav { justify-content: center; gap: 1rem; }
-            .logo-item { min-width: 110px; }
-            .logo-item img { height: 40px; max-width: 100px; }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div class="container">
 
     <!-- Header Block -->
-    <header>
+    <header class="intro">
         <img src="eu.png" alt="Lucas Resende" class="avatar">
         
         <div class="header-text">
@@ -401,17 +109,341 @@
                 <li><a href="https://github.com/lucasresenderc" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></li>
                 <li><a href="https://www.linkedin.com/in/lucas-resende-matcomp/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
                 <li><a href="https://scholar.google.com/citations?user=WNjynOoAAAAJ" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a></li>
+                <li><a href="https://orcid.org/0000-0001-6188-299X" target="_blank" rel="me" title="ORCID"><i class="ai ai-orcid"></i></a></li>
+                <li><a href="files/cv.pdf" target="_blank" title="CV" aria-label="Curriculum vitae"><i class="ai ai-cv"></i></a></li>
             </ul>
         </div>
     </header>
 
+    <figure class="trimmed-sample">
+        <a href="trimmed-means.html" aria-label="Play a game about trimmed means">
+            <svg viewBox="0 0 860 32" aria-hidden="true"><line x1="0" y1="16" x2="860" y2="16" stroke="#e2e8f0"/><circle cx="15.0" cy="16" r="5" fill="#fff" stroke="#b9898a" stroke-width="1.5"/><circle cx="158.3" cy="16" r="5" fill="#fff" stroke="#b9898a" stroke-width="1.5"/><circle cx="210.5" cy="16" r="5" fill="#fff" stroke="#b9898a" stroke-width="1.5"/><circle cx="241.6" cy="16" r="5" fill="#fff" stroke="#b9898a" stroke-width="1.5"/><circle cx="263.7" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="280.8" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="294.9" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="307.1" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="317.9" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="327.7" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="336.8" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="345.3" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="353.6" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="361.6" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="369.5" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="377.5" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="385.7" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="394.2" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="403.4" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="413.9" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="430.0" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="446.1" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="456.6" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="465.8" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="474.3" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="482.5" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="490.5" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="498.4" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="506.4" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="514.7" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="523.2" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="532.3" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="542.1" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="552.9" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="565.1" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="579.2" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="596.3" cy="16" r="5" fill="#7f1d1d" fill-opacity=".55"/><circle cx="618.4" cy="16" r="5" fill="#fff" stroke="#b9898a" stroke-width="1.5"/><circle cx="649.5" cy="16" r="5" fill="#fff" stroke="#b9898a" stroke-width="1.5"/><circle cx="701.7" cy="16" r="5" fill="#fff" stroke="#b9898a" stroke-width="1.5"/><circle cx="845.0" cy="16" r="5" fill="#fff" stroke="#b9898a" stroke-width="1.5"/></svg>
+        </a>
+    </figure>
+    <script>
+        // A new heavy-tailed sample (Student t, 2 degrees of freedom) on every load.
+        // The 4 lowest and 4 highest points are trimmed, so they are drawn hollow.
+        (() => {
+            const n = 41, k = 4;
+            const sample = Array.from({ length: n }, () => {
+                const u = 0.0005 + 0.999 * Math.random();
+                return (2 * u - 1) / Math.sqrt(2 * u * (1 - u));
+            }).sort((a, b) => a - b);
+            const widest = Math.asinh(Math.max(-sample[0], sample[n - 1]));
+            document.querySelectorAll('.trimmed-sample circle').forEach((dot, i) => {
+                dot.setAttribute('cx', (430 + 415 * Math.asinh(sample[i]) / widest).toFixed(1));
+            });
+        })();
+    </script>
+
     <!-- Navigation Header Bar -->
     <nav>
-        <a href="#education">Education</a>
         <a href="#research">Research</a>
-        <a href="#industry">Industry & Applied</a>
-        <a href="#teaching">Teaching & Service</a>
+        <a href="#industry">Industry &amp; Applied</a>
+        <a href="#teaching">Teaching &amp; Service</a>
+        <a href="#positions">Positions &amp; Education</a>
     </nav>
+
+    <!-- Research Portfolio Section -->
+    <section id="research">
+        <h2>Research</h2>
+        <p>Each summary page explains the main results and how to cite the paper. <a href="publications.bib">Download all citations (BibTeX)</a>.</p>
+
+        <!-- papers:start (generated by _build/build.py) -->
+        <h3>Robust Statistics</h3>
+        <article class="pub">
+            <div class="pub-year">2025</div>
+            <div>
+                <h4 class="pub-title"><a href="papers/mean-estimation-shrinkage.html">Improved Concentration for Mean Estimators via Shrinkage</a></h4>
+                <div class="pub-authors">Antônio Catão, <strong>Lucas Resende</strong>, <a href="https://w3.impa.br/~pauloo/">Paulo Orenstein</a></div>
+                <div class="pub-venue">Preprint</div>
+                <p class="pub-summary">Shrinking the weights of points far from a base estimator improves its concentration, often to optimal sub-Gaussian rates, through one framework covering many robust estimators.</p>
+                <div class="inline-links"><a href="papers/mean-estimation-shrinkage.html" class="btn primary"><i class="fas fa-book-open"></i> Summary &amp; citation</a> <a href="https://arxiv.org/abs/2512.12750" class="btn"><i class="ai ai-arxiv"></i> arXiv</a> <a href="https://github.com/lucasresenderc/shrink" class="btn"><i class="fab fa-github"></i> Code</a> <a href="trimmed-means.html" class="btn"><i class="fas fa-link"></i> Play with it</a></div>
+            </div>
+        </article>
+        <article class="pub">
+            <div class="pub-year">2025</div>
+            <div>
+                <h4 class="pub-title"><a href="papers/trimmed-mean-regression.html">Trimmed sample means for robust uniform mean estimation and regression</a></h4>
+                <div class="pub-authors"><a href="https://robertoimbuzeirooliveira.weebly.com">Roberto I. Oliveira</a>, <strong>Lucas Resende</strong></div>
+                <div class="pub-venue">The Annals of Statistics</div>
+                <p class="pub-summary">Trimmed means give the first estimators with optimal dependence on the adversarial contamination level for uniform mean estimation and for regression with quadratic loss.</p>
+                <div class="inline-links"><a href="papers/trimmed-mean-regression.html" class="btn primary"><i class="fas fa-book-open"></i> Summary &amp; citation</a> <a href="https://doi.org/10.1214/25-AOS2536" class="btn"><i class="fas fa-bookmark"></i> Journal</a> <a href="https://arxiv.org/abs/2302.06710" class="btn"><i class="ai ai-arxiv"></i> arXiv</a> <a href="https://github.com/lucasresenderc/trimmedmean" class="btn"><i class="fab fa-github"></i> Code</a> <a href="trimmed-means.html" class="btn"><i class="fas fa-link"></i> Play with it</a> <a href="files/focm23_poster.pdf" class="btn"><i class="fas fa-link"></i> Poster</a></div>
+            </div>
+        </article>
+        <article class="pub">
+            <div class="pub-year">2024</div>
+            <div>
+                <h4 class="pub-title"><a href="papers/trimmed-mean-gaussian-approximation.html">Robust high-dimensional Gaussian and bootstrap approximations for trimmed sample means</a></h4>
+                <div class="pub-authors"><strong>Lucas Resende</strong></div>
+                <div class="pub-venue">Preprint</div>
+                <p class="pub-summary">Trimmed means admit high-dimensional Gaussian and bootstrap approximations under finite p-th moments (p &gt; 2) and adversarial contamination, giving robust uniform confidence intervals.</p>
+                <div class="inline-links"><a href="papers/trimmed-mean-gaussian-approximation.html" class="btn primary"><i class="fas fa-book-open"></i> Summary &amp; citation</a> <a href="https://arxiv.org/abs/2410.22085" class="btn"><i class="ai ai-arxiv"></i> arXiv</a> <a href="trimmed-means.html" class="btn"><i class="fas fa-link"></i> Play with it</a> <a href="files/fgv25_poster.pdf" class="btn"><i class="fas fa-link"></i> Poster</a></div>
+            </div>
+        </article>
+
+        <h3>Inference at Scale</h3>
+        <article class="pub">
+            <div class="pub-year">2025</div>
+            <div>
+                <h4 class="pub-title"><a href="papers/multi-way-networks.html">Statistical Inference in Large Multi-way Networks</a></h4>
+                <div class="pub-authors"><strong>Lucas Resende</strong>, <a href="https://guillaume-lecue.faculty.essec.edu/">Guillaume Lecué</a>, <a href="https://sites.google.com/view/lionelwilner">Lionel Wilner</a>, <a href="https://faculty.crest.fr/pchone/">Philippe Choné</a></div>
+                <div class="pub-venue">Preprint, presented at IAAE 2026</div>
+                <p class="pub-summary">The Polyads estimator removes fixed effects instead of estimating them, giving asymptotically unbiased inference in sparse multi-way networks.</p>
+                <div class="inline-links"><a href="papers/multi-way-networks.html" class="btn primary"><i class="fas fa-book-open"></i> Summary &amp; citation</a> <a href="https://arxiv.org/abs/2512.02203" class="btn"><i class="ai ai-arxiv"></i> arXiv</a> <a href="https://github.com/lucasresenderc/polyads" class="btn"><i class="fab fa-github"></i> Code</a> <a href="polyads.html" class="btn"><i class="fas fa-link"></i> Python package</a> <a href="https://www.youtube.com/watch?v=Fjraee9ZT7w" class="btn"><i class="fas fa-link"></i> Talk</a></div>
+            </div>
+        </article>
+        <article class="pub">
+            <div class="pub-year">Draft</div>
+            <div>
+                <h4 class="pub-title">Bootstrap Inference for Fixed Effects in Network Formation</h4>
+                <div class="pub-authors"><strong>Lucas Resende</strong>, <a href="https://guillaume-lecue.faculty.essec.edu/">Guillaume Lecué</a>, <a href="https://sites.google.com/view/lionelwilner">Lionel Wilner</a>, <a href="https://faculty.crest.fr/pchone/">Philippe Choné</a></div>
+                <div class="pub-venue">Working paper</div>
+                <p class="pub-summary">Bootstrap methods for inference on the fixed effects of network formation models.</p>
+            </div>
+        </article>
+
+        <h3>Causal Inference &amp; Applied ML</h3>
+        <article class="pub">
+            <div class="pub-year">2026</div>
+            <div>
+                <h4 class="pub-title"><a href="papers/primary-care-gatekeeping.html">Evaluating primary care gatekeeping policy via foundation models</a></h4>
+                <div class="pub-authors"><strong>Lucas Resende</strong>*, <a href="https://github.com/meilame-tayebjee">Meilame Tayebjee</a>*, <a href="https://guillaume-lecue.faculty.essec.edu/">Guillaume Lecué</a>, <a href="https://faculty.crest.fr/pchone/">Philippe Choné</a></div>
+                <div class="pub-venue">Working paper</div>
+                <p class="pub-summary">A foundation model of patient histories and doubly robust off-policy evaluation estimate what would happen if nearly everyone in France had a designated primary care doctor.</p>
+                <div class="inline-links"><a href="papers/primary-care-gatekeeping.html" class="btn primary"><i class="fas fa-book-open"></i> Summary &amp; citation</a> <a href="https://guillaume-lecue.faculty.essec.edu/graph4health" class="btn"><i class="fas fa-link"></i> Graph4Health project</a></div>
+            </div>
+        </article>
+        <article class="pub">
+            <div class="pub-year">2023</div>
+            <div>
+                <h4 class="pub-title"><a href="papers/deep-hashing-householder-quantization.html">Deep Hashing via Householder Quantization</a></h4>
+                <div class="pub-authors"><a href="https://lucas-schwengber.github.io">Lucas R. Schwengber</a>, <strong>Lucas Resende</strong>, <a href="https://w3.impa.br/~pauloo/">Paulo Orenstein</a>, <a href="https://robertoimbuzeirooliveira.weebly.com">Roberto I. Oliveira</a></div>
+                <div class="pub-venue">Preprint</div>
+                <p class="pub-summary">H²Q learns the embedding first, then finds the rotation that best aligns it with binary codes, improving existing deep hashing methods without hyperparameters.</p>
+                <div class="inline-links"><a href="papers/deep-hashing-householder-quantization.html" class="btn primary"><i class="fas fa-book-open"></i> Summary &amp; citation</a> <a href="https://arxiv.org/abs/2311.04207" class="btn"><i class="ai ai-arxiv"></i> arXiv</a> <a href="https://github.com/Lucas-Schwengber/h2q" class="btn"><i class="fab fa-github"></i> Code</a></div>
+            </div>
+        </article>
+        <article class="pub">
+            <div class="pub-year">2022</div>
+            <div>
+                <h4 class="pub-title"><a href="papers/safe-school-activities-covid.html">Quantifying protocols for safe school activities</a></h4>
+                <div class="pub-authors"><a href="https://gennari.me">Juliano Genari</a>, <a href="https://orcid.org/0000-0002-4759-1296">Guilherme Tegoni Goedert</a>, <a href="https://orcid.org/0000-0002-2208-786X">Sérgio H. A. Lira</a>, <a href="https://orcid.org/0000-0002-7385-3114">Krerley Oliveira</a>, <a href="https://www.adrianobarbosa.xyz/">Adriano Barbosa</a>, Allysson Lima, José Augusto Silva, Hugo Oliveira, Maurício Maciel, Ismael Ledoino, <strong>Lucas Resende</strong>, <a href="https://edmilson-roque-santos.github.io/">Edmilson Roque dos Santos</a>, <a href="https://marchesi.impa.br/">Dan Marchesin</a>, <a href="https://orcid.org/0000-0003-2114-847X">Claudio J. Struchiner</a>, <a href="https://cemeai.icmc.usp.br/tiago/">Tiago Pereira</a></div>
+                <div class="pub-venue">PLOS ONE</div>
+                <p class="pub-summary">Agent-based simulations quantify how masks, monitoring and vaccination change city-wide COVID-19 infections when schools reopen.</p>
+                <div class="inline-links"><a href="papers/safe-school-activities-covid.html" class="btn primary"><i class="fas fa-book-open"></i> Summary &amp; citation</a> <a href="https://doi.org/10.1371/journal.pone.0273425" class="btn"><i class="fas fa-bookmark"></i> Journal</a> <a href="https://gitlab.com/ggoedert/comorbuss" class="btn"><i class="fab fa-gitlab"></i> Code</a> <a href="https://abrasco.org.br/vacinacao-nao-e-suficiente-para-volta-as-aulas-estudo-indica-importancia-de-monitoramento-nas-escolas/" class="btn"><i class="fas fa-link"></i> Technical note (Portuguese)</a> <a href="https://piaui.folha.uol.com.br/escola-aberta-risco-em-alta-matematica-da-covid/" class="btn"><i class="fas fa-link"></i> Piauí magazine article (Portuguese)</a></div>
+            </div>
+        </article>
+        <article class="pub">
+            <div class="pub-year">2022</div>
+            <div>
+                <h4 class="pub-title"><a href="papers/geometallurgical-hilbert-kriging.html">Modeling Geospatial Uncertainty of Geometallurgical Variables with Bayesian Models and Hilbert–Kriging</a></h4>
+                <div class="pub-authors"><a href="https://juliohm.github.io">Júlio Hoffimann</a>, José Augusto, <strong>Lucas Resende</strong>, <a href="https://scholar.google.com/citations?user=MFVgb8cAAAAJ">Marlon Mathias</a>, <a href="https://orcid.org/0000-0003-2569-6932">Douglas Mazzinghy</a>, Matheus Bianchetti, Mônica Mendes, <a href="https://orcid.org/0000-0002-6006-6541">Thiago Souza</a>, Vitor Andrade, Tarcísio Domingues, Wesley Silva, <a href="https://orcid.org/0000-0002-7051-4475">Ruberlan Silva</a>, Danielly Couto, <a href="https://orcid.org/0000-0003-3736-4986">Elisabeth Fonseca</a>, Keila Gonçalves</div>
+                <div class="pub-venue">Mathematical Geosciences</div>
+                <p class="pub-summary">Bayesian models predict full probability distributions of ore processing properties from chemistry, and Hilbert–Kriging interpolates those distributions across a mineral deposit.</p>
+                <div class="inline-links"><a href="papers/geometallurgical-hilbert-kriging.html" class="btn primary"><i class="fas fa-book-open"></i> Summary &amp; citation</a> <a href="https://doi.org/10.1007/s11004-022-10013-1" class="btn"><i class="fas fa-bookmark"></i> Journal</a></div>
+            </div>
+        </article>
+
+        <!-- papers:end -->
+    </section>
+
+    <!-- Industry Section -->
+    <section id="industry">
+        <h2>Applied Research & Industry Partnerships</h2>
+        <p>I have worked with industry partners to solve practical problems with statistics and machine learning.</p>
+
+        <div class="project">
+            <img src="logos/semantik.png" alt="" loading="lazy">
+            <div>
+                <div class="row-item">
+                    <span class="item-main-title">SemantikMatch</span>
+                    <span class="date-label">2026</span>
+                </div>
+                <div class="item-sub-details">Evaluating and mitigating bias in LLM agents for business school admissions, in line with the EU AI Act.</div>
+            </div>
+        </div>
+        <div class="project">
+            <img src="logos/BPCE.jpg" alt="" loading="lazy">
+            <div>
+                <div class="row-item">
+                    <span class="item-main-title">BPCE</span>
+                    <span class="date-label">2026</span>
+                </div>
+                <div class="item-sub-details">Foundation models for financial events, applied to cash-flow forecasting and budget provisioning.</div>
+            </div>
+        </div>
+        <div class="project">
+            <img src="logos/Globoplay_2018.png" alt="" loading="lazy">
+            <div>
+                <div class="row-item">
+                    <span class="item-main-title">Globoplay</span>
+                    <span class="date-label">2022</span>
+                </div>
+                <div class="item-sub-details">A recommendation system for the streaming platform, with richer metadata to feed its algorithms. A partnership with Centro Pi, IMPA.</div>
+            </div>
+        </div>
+        <div class="project">
+            <img src="logos/vale.png" alt="" loading="lazy">
+            <div>
+                <div class="row-item">
+                    <span class="item-main-title">Vale</span>
+                    <span class="date-label">2021</span>
+                </div>
+                <div class="item-sub-details">Bayesian models that predict geometallurgical variables from compositional data. A partnership with Centro Pi, IMPA, which led to <a href="papers/geometallurgical-hilbert-kriging.html">a paper</a>.</div>
+            </div>
+        </div>
+        <div class="project">
+            <img src="logos/sao-joao-alimentos.png" alt="" loading="lazy">
+            <div>
+                <div class="row-item">
+                    <span class="item-main-title">São João Alimentos</span>
+                    <span class="date-label">2021</span>
+                </div>
+                <div class="item-sub-details">Sales strategy: performance indicators, pairing for peer learning, and regional growth analysis.</div>
+            </div>
+        </div>
+        <div class="project">
+            <img src="logos/bhairport.jpg" alt="" loading="lazy">
+            <div>
+                <div class="row-item">
+                    <span class="item-main-title">BH Airport</span>
+                    <span class="date-label">2018</span>
+                </div>
+                <div class="item-sub-details">Data mining of how the cargo sector uses the airport, to inform pricing and marketing.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching and Academic Service Section -->
+    <section id="teaching">
+        <h2>Teaching, Mentoring & Service</h2>
+
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">École Polytechnique</span>
+                <span class="date-label">2025</span>
+            </div>
+            <div class="item-sub-details">Lecturer &bull; Introduction to Machine Learning</div>
+        </div>
+
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">ENSAE Paris</span>
+                <span class="date-label">2025</span>
+            </div>
+            <div class="item-sub-details">Teaching Assistant &bull; Theoretical Foundations of ML &bull; Advanced Machine Learning</div>
+        </div>
+
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">IMPA Tech</span>
+                <span class="date-label">2024</span>
+            </div>
+            <div class="item-sub-details">
+                Lecturer &bull; Linear Algebra (Lecture notes in Portuguese; exercises emphasize rigorous foundations).
+                <div class="inline-links">
+                    <a href="files/notas_al.pdf" target="_blank" class="btn"><i class="fas fa-file-pdf"></i> Download Lecture Notes (PDF)</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">FGV EMAp</span>
+                <span class="date-label">2020, 2022</span>
+            </div>
+            <div class="item-sub-details">Teaching Assistant &bull; Measure and Integration (2022) &bull; Advanced Probability (2020)</div>
+        </div>
+
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">IMPA</span>
+                <span class="date-label">2021 — 2023</span>
+            </div>
+            <div class="item-sub-details">Teaching Assistant &bull; Introduction to Probability, Computer Programming, ODEs, Optimization</div>
+        </div>
+
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">UFMG</span>
+                <span class="date-label">2019</span>
+            </div>
+            <div class="item-sub-details">Teaching Assistant &bull; Real Analysis</div>
+        </div>
+
+        <h3>Selected Distinctions & Invited Talks</h3>
+        <ul class="custom-bullet-list">
+            <li><strong>Oral Presentation</strong>, International Association for Applied Econometrics at Nova SBE (2026)</li>
+            <li><strong>Poster Presentation</strong>, School of Advanced Science in High-Dimensional Modeling at FGV (2025)</li>
+            <li><strong>Invited Talk</strong>, Recent Advances In Statistical Robustness at ESSEC Business School (2025)</li>
+            <li><strong>Invited Talk</strong>, 24th National Symposium on Probability and Statistics — SINAPE (2022)</li>
+            <li>
+                <strong>Gold Medal Winner (As Team Coach)</strong>, International Collegiate Programming Contest (ICPC) Brazilian National Finals (Consecutive Years: 2022, 2023)
+                <div class="inline-links">
+                    <a href="https://impa.br/notices/alunos-do-impa-sao-premiados-em-maratona-de-programacao/" target="_blank" class="btn"><i class="fas fa-newspaper"></i> View IMPA News Feature</a>
+                </div>
+            </li>
+        </ul>
+
+        <h3>Peer Review Activity</h3>
+        <p>
+            Regular scientific peer reviewer for leading international journals and conferences across theoretical and applied mathematical vectors, including: <span>Annals of Statistics, Bernoulli, Electronic Journal of Statistics (EJS), NeurIPS, AISTATS, and PLOS One.</span>
+        </p>
+
+        <h3>Scientific &amp; Educational Outreach</h3>
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">Outras Inteligências, Jornal das Lajes (Resende Costa, MG)</span>
+                <span class="date-label">2026 —</span>
+            </div>
+            <div class="item-sub-details">
+                Science outreach column, in Portuguese, on artificial intelligence.
+                <div class="inline-links">
+                    <a href="https://www.jornaldaslajes.com.br/colunas/outras-inteligencias" target="_blank" class="btn"><i class="fas fa-newspaper"></i> Read the Column</a>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">Can you fool an average?</span>
+                <span class="date-label">2026</span>
+            </div>
+            <div class="item-sub-details">
+                A small game about outliers, trimmed means, median of means and shrinkage.
+                <div class="inline-links">
+                    <a href="trimmed-means.html" class="btn"><i class="fas fa-hand-pointer"></i> Play</a>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">Espaço de Cria (Nova Iguaçu, RJ)</span>
+                <span class="date-label">2020 — 2021</span>
+            </div>
+            <div class="item-sub-details">Co-founded and coordinated a popular education effort during the COVID-19 pandemic, structuring educational and cultural paths for children in socioeconomically vulnerable communities.</div>
+        </div>
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">TransEnem (Belo Horizonte, MG)</span>
+                <span class="date-label">2018</span>
+            </div>
+            <div class="item-sub-details">Volunteer Mathematics Instructor, delivering introductory and intermediate college admission preparatory programs for transgender and non-binary students.</div>
+        </div>
+    </section>
+
+    <!-- Positions Section -->
+    <section id="positions">
+        <h2>Positions</h2>
+
+        <div class="timeline-block">
+            <div class="row-item">
+                <span class="item-main-title">ENSAE Paris / CREST</span>
+                <span class="date-label">2024 — 2026</span>
+            </div>
+            <div class="item-sub-details">Postdoctoral Researcher &bull; <a href="https://guillaume-lecue.faculty.essec.edu/graph4health">Graph4Health</a> project &bull; Palaiseau, France</div>
+        </div>
+    </section>
 
     <!-- Education Section -->
     <section id="education">
@@ -439,246 +471,6 @@
                 <span class="date-label">2015 — 2018</span>
             </div>
             <div class="item-sub-details">BS in Computational Mathematics &bull; Belo Horizonte, Brazil</div>
-        </div>
-    </section>
-
-    <!-- Research Portfolio Section -->
-    <section id="research">
-        <h2>Research </h2>
-
-        <h3>Causal Inference & Applied ML</h3>
-
-        <div class="pub-card">
-            <div class="pub-title">Evaluating primary care gatekeeping policy via foundation models</div>
-            <div class="pub-authors">with Meilame Tayebjee, Guillaume Lecué, and Philippe Choné</div>
-            <div class="pub-journal">Working Paper</div>
-            <div class="inline-links">
-                <a href="https://guillaume-lecue.faculty.essec.edu/graph4health" target="_blank" class="btn"><i class="fas fa-globe"></i> Graph4Health Page</a>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-title">Quantifying protocols for safe school activities (Epidemiological Modeling for COVID-19)</div>
-            <div class="pub-authors">with Genari et al. (COMORBUSS Team)</div>
-            <div class="pub-journal">PLOS One, 2022</div>
-            <div class="inline-links">
-                <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0273425" target="_blank" class="btn"><i class="fas fa-file-alt"></i> PLOS One Paper</a>
-                <a href="https://abrasco.org.br/vacinacao-nao-e-suficiente-para-volta-as-aulas-estudo-indica-importancia-de-monitoramento-nas-escolas/" target="_blank" class="btn"><i class="fas fa-scroll"></i> Technical Note</a>
-                <a href="https://piaui.folha.uol.com.br/escola-aberta-risco-em-alta-matematica-da-covid/" target="_blank" class="btn"><i class="fas fa-newspaper"></i> Piauí Magazine Outreach</a>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-title">Deep hashing via householder quantization</div>
-            <div class="pub-authors">with Schwengber et al.</div>
-            <div class="inline-links">
-                <a href="https://arxiv.org/abs/2311.04207" target="_blank" class="btn"><i class="ai ai-arxiv"></i> View on arXiv</a>
-            </div>
-        </div>
-
-        <h3>Inference at Scale</h3>
-
-        <div class="pub-card">
-            <div class="pub-title">Statistical Inference in Large Multi-way Networks</div>
-            <div class="pub-authors">with Guillaume Lecué, Lionel Wilner, and Philippe Choné</div>
-            <div class="pub-journal">Incoming Talk at IAAE 2026</div>
-            <div class="inline-links">
-                <a href="polyads.html" class="btn"><i class="fas fa-globe"></i> Project Page</a>
-                <a href="https://arxiv.org/abs/2512.02203" target="_blank" class="btn"><i class="ai ai-arxiv"></i> View on arXiv</a>
-                <a href="https://github.com/lucasresenderc/polyads" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://pypi.org/project/polyads" target="_blank" class="btn"><i class="fab fa-python"></i> Python Package</a>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-title">Bootstrap Inference for Fixed Effects in Network Formation</div>
-            <div class="pub-authors">with Guillaume Lecué, Lionel Wilner, and Philippe Choné</div>
-            <div class="pub-journal">Working Paper</div>
-        </div>
-
-        <h3>Robust Statistics</h3>
-        
-        <div class="pub-card">
-            <div class="pub-title">Trimmed sample means for robust uniform mean estimation and regression</div>
-            <div class="pub-authors">with Roberto Imbuzeiro Oliveira</div>
-            <div class="pub-journal">Annals of Statistics (AoS), 2025</div>
-            <div class="inline-links">
-                <a href="https://projecteuclid.org/journals/annals-of-statistics/volume-53/issue-5/Trimmed-sample-means-for-robust-uniform-mean-estimation-and-regression/10.1214/25-AOS2536.short" target="_blank" class="btn"><i class="fas fa-bookmark"></i> View on AoS</a>
-                <a href="https://arxiv.org/abs/2302.06710" target="_blank" class="btn"><i class="ai ai-arxiv"></i> View on arXiv</a>
-                <a href="files/focm23_poster.pdf" target="_blank" class="btn"><i class="fas fa-image"></i> Poster</a>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-title">Robust high dimensional Gaussian and bootstrap approximations for trimmed sample means</div>
-            <div class="pub-authors">Solo Preprint</div>
-            <div class="inline-links">
-                <a href="https://arxiv.org/abs/2410.22085" target="_blank" class="btn"><i class="ai ai-arxiv"></i> View on arXiv</a>
-                <a href="files/fgv25_poster.pdf" target="_blank" class="btn"><i class="fas fa-image"></i> Poster</a>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-title">Improved concentration for mean estimators via shrinkage</div>
-            <div class="pub-authors">with Antônio Catão and Paulo Orenstein</div>
-            <div class="inline-links">
-                <a href="https://arxiv.org/abs/2512.12750" target="_blank" class="btn"><i class="ai ai-arxiv"></i> View on arXiv</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Industry Section -->
-    <section id="industry">
-        <h2>Applied Research & Industry Partnerships</h2>
-        <p style="color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.5rem;">
-            I have worked in projects with industry partners to develop practical solutions to real-world problems. I worked in projects for the following companies:
-        </p>
-
-        <div class="logo-carousel" aria-label="Industry partners">
-            <div class="logo-track">
-                <div class="logo-item">
-                    <img src="logos/semantik.png" alt="Semantik Match" loading="lazy">
-                    <span>SemantikMatch</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/BPCE.jpg" alt="BPCE" loading="lazy">
-                    <span>BPCE</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/Globoplay_2018.png" alt="Rede Globo" loading="lazy">
-                    <span>Globoplay</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/vale.png" alt="Vale" loading="lazy">
-                    <span>Vale</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/bhairport.jpg" alt="BH International Airport" loading="lazy">
-                    <span>BH Airport</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/sao-joao-alimentos.png" alt="Empório São João" loading="lazy">
-                    <span>São João Alimentos</span>
-                </div>
-                <!-- duplicate set for seamless loop -->
-                <div class="logo-item">
-                    <img src="logos/semantik.png" alt="" loading="lazy">
-                    <span>SemantikMatch</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/BPCE.jpg" alt="" loading="lazy">
-                    <span>BPCE</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/Globoplay_2018.png" alt="" loading="lazy">
-                    <span>Globoplay</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/vale.png" alt="" loading="lazy">
-                    <span>Vale</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/bhairport.jpg" alt="" loading="lazy">
-                    <span>BH Airport</span>
-                </div>
-                <div class="logo-item">
-                    <img src="logos/sao-joao-alimentos.png" alt="" loading="lazy">
-                    <span>São João Alimentos</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Teaching and Academic Service Section -->
-    <section id="teaching">
-        <h2>Teaching, Mentoring & Service</h2>
-
-        <div class="timeline-block">
-            <div class="row-item">
-                <span class="item-main-title">École Polytechnique</span>
-                <span class="date-label">2025</span>
-            </div>
-            <div class="item-sub-details" style="margin-bottom: 0.5rem;">Lecturer &bull; Introduction to Machine Learning</div>
-        </div>
-
-        <div class="timeline-block">
-            <div class="row-item">
-                <span class="item-main-title">ENSAE Paris</span>
-                <span class="date-label">2025</span>
-            </div>
-            <div class="item-sub-details" style="margin-bottom: 0.5rem;">Teaching Assistant &bull; Theoretical Foundations of ML &bull; Advanced Machine Learning</div>
-        </div>
-
-        <div class="timeline-block">
-            <div class="row-item">
-                <span class="item-main-title">IMPA Tech</span>
-                <span class="date-label">2024</span>
-            </div>
-            <div class="item-sub-details" style="margin-bottom: 0.5rem;">
-                Lecturer &bull; Linear Algebra (Lecture notes in Portuguese; exercises emphasize rigorous foundations).
-                <div class="inline-links">
-                    <a href="files/notas_al.pdf" target="_blank" class="btn"><i class="fas fa-file-pdf"></i> Download Lecture Notes (PDF)</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="timeline-block">
-            <div class="row-item">
-                <span class="item-main-title">FGV EMAp</span>
-                <span class="date-label">2020, 2022</span>
-            </div>
-            <div class="item-sub-details" style="margin-bottom: 0.5rem;">Teaching Assistant &bull; Measure and Integration (2022) &bull; Advanced Probability (2020)</div>
-        </div>
-
-        <div class="timeline-block">
-            <div class="row-item">
-                <span class="item-main-title">IMPA</span>
-                <span class="date-label">2021 — 2023</span>
-            </div>
-            <div class="item-sub-details" style="margin-bottom: 1.5rem;">Teaching Assistant &bull; Introduction to Probability, Computer Programming, ODEs, Optimization</div>
-        </div>
-
-        <div class="timeline-block">
-            <div class="row-item">
-                <span class="item-main-title">UFMG</span>
-                <span class="date-label">2019</span>
-            </div>
-            <div class="item-sub-details" style="margin-bottom: 1.5rem;">Teaching Assistant &bull; Real Analysis</div>
-        </div>
-
-        <h3>Selected Distinctions & Invited Talks</h3>
-        <ul class="custom-bullet-list">
-            <li><strong>Oral Presentation</strong>, International Association for Applied Econometrics at Nova SBE (2026)</li>
-            <li><strong>Poster Presentation</strong>, School of Advanced Science in High-Dimensional Modeling at FGV (2025)</li>
-            <li><strong>Invited Talk</strong>, Recent Advances In Statistical Robustness at ESSEC Business School (2025)</li>
-            <li><strong>Invited Talk</strong>, 24th National Symposium on Probability and Statistics — SINAPE (2022)</li>
-            <li>
-                <strong>Gold Medal Winner (As Team Coach)</strong>, International Collegiate Programming Contest (ICPC) Brazilian National Finals (Consecutive Years: 2022, 2023)
-                <div class="inline-links">
-                    <a href="https://impa.br/notices/alunos-do-impa-sao-premiados-em-maratona-de-programacao/" target="_blank" class="btn"><i class="fas fa-newspaper"></i> View IMPA News Feature</a>
-                </div>
-            </li>
-        </ul>
-
-        <h3>Peer Review Activity</h3>
-        <p style="font-size: 0.95rem;">
-            Regular scientific peer reviewer for leading international journals and conferences across theoretical and applied mathematical vectors, including: <span style="font-weight: 600; color: var(--text-dark);">Annals of Statistics, Bernoulli, Electronic Journal of Statistics (EJS), NeurIPS, AISTATS, and PLOS One.</span>
-        </p>
-
-        <h3>Educational Outreach & Community Engagement</h3>
-        <div class="timeline-block" style="margin-top: 1rem;">
-            <div class="row-item">
-                <span class="item-main-title">Espaço de Cria (Nova Iguaçu, RJ)</span>
-                <span class="date-label">2020 — 2021</span>
-            </div>
-            <div class="item-sub-details">Co-founded and coordinated a popular education effort during the COVID-19 pandemic, structuring educational and cultural paths for children in socioeconomically vulnerable communities.</div>
-        </div>
-        <div class="timeline-block">
-            <div class="row-item">
-                <span class="item-main-title">TransEnem (Belo Horizonte, MG)</span>
-                <span class="date-label">2018</span>
-            </div>
-            <div class="item-sub-details">Volunteer Mathematics Instructor, delivering introductory and intermediate college admission preparatory programs for transgender and non-binary students.</div>
         </div>
     </section>
 
